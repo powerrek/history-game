@@ -1,0 +1,4608 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>역사 대폭주: 100 스테이지 | HISTORY RAMPAGE 100</title>
+<style>
+  :root {
+    --bg: #050711;
+    --panel: #0e1428;
+    --card: #16203d;
+    --border: #2a3a68;
+    --gold: #ffd60a;
+    --amber: #f59e0b;
+    --cyan: #00f5d4;
+    --crimson: #ff2a5f;
+    --purple: #a855f7;
+    --emerald: #10b981;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
+  }
+
+  html, body {
+    width: 100%;
+    height: 100dvh;
+    background: #020308;
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+    overflow: hidden;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  button, input {
+    font-family: inherit;
+    touch-action: manipulation;
+    cursor: pointer;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+
+  input {
+    user-select: text;
+    -webkit-user-select: text;
+  }
+
+  #app {
+    width: 100%;
+    max-width: 480px;
+    height: 100dvh;
+    margin: 0 auto;
+    background: radial-gradient(circle at 50% 0%, #161f42 0%, var(--bg) 75%);
+    border-left: 1px solid #1e294b;
+    border-right: 1px solid #1e294b;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+  }
+
+  #app.rampage-active {
+    box-shadow: inset 0 0 38px rgba(255, 214, 10, 0.7);
+    border-color: var(--gold);
+  }
+
+  @keyframes violentShake {
+    0%, 100% { transform: translate(0, 0) rotate(0deg); }
+    12% { transform: translate(-7px, 5px) rotate(-0.9deg); }
+    25% { transform: translate(7px, -5px) rotate(0.9deg); }
+    37% { transform: translate(-6px, -4px) rotate(-0.6deg); }
+    50% { transform: translate(6px, 4px) rotate(0.6deg); }
+    62% { transform: translate(-5px, 3px) rotate(-0.5deg); }
+    75% { transform: translate(5px, -3px) rotate(0.5deg); }
+    87% { transform: translate(-3px, 2px) rotate(-0.3deg); }
+  }
+
+  .app-shake {
+    animation: violentShake 0.34s ease-in-out infinite;
+  }
+
+  .app-shake-once {
+    animation: violentShake 0.4s ease-in-out;
+  }
+
+  /* 상단 네비게이션 */
+  .top-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 12px;
+    background: rgba(10, 14, 28, 0.96);
+    border-bottom: 1px solid var(--border);
+    z-index: 20;
+    flex-shrink: 0;
+  }
+
+  .brand-title {
+    font-size: 14px;
+    font-weight: 900;
+    letter-spacing: -0.3px;
+    background: linear-gradient(90deg, var(--gold), #ff6b8b, var(--cyan));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .nav-btns {
+    display: flex;
+    gap: 5px;
+  }
+
+  .btn-mini {
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-size: 11px;
+    font-weight: 800;
+    padding: 6px 8px;
+    border-radius: 8px;
+  }
+
+  .btn-mini:active {
+    transform: scale(0.95);
+  }
+
+  /* 화면 전환 */
+  .screen {
+    display: none;
+    flex: 1;
+    flex-direction: column;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 12px;
+    gap: 10px;
+  }
+
+  .screen.active {
+    display: flex;
+  }
+
+  /* 시작 화면 */
+  .hero-banner {
+    background: linear-gradient(135deg, #1b1444 0%, #3b0d36 52%, #13284c 100%);
+    border: 1.5px solid rgba(255, 214, 10, 0.55);
+    border-radius: 16px;
+    padding: 15px 14px;
+    text-align: center;
+    box-shadow: 0 8px 26px rgba(0, 0, 0, 0.5);
+  }
+
+  .hero-badge {
+    display: inline-block;
+    background: rgba(0, 245, 212, 0.16);
+    border: 1px solid var(--cyan);
+    color: var(--cyan);
+    font-size: 10px;
+    font-weight: 900;
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin-bottom: 6px;
+  }
+
+  .hero-banner h1 {
+    font-size: 22px;
+    font-weight: 900;
+    color: var(--gold);
+    text-shadow: 0 0 16px rgba(255, 214, 10, 0.5);
+    margin-bottom: 4px;
+  }
+
+  .hero-banner p {
+    font-size: 12px;
+    color: #e2e8f0;
+    line-height: 1.45;
+  }
+
+  .card-box {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 12px;
+  }
+
+  .input-label {
+    display: block;
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--cyan);
+    margin-bottom: 6px;
+  }
+
+  .nick-input {
+    width: 100%;
+    background: #070a16;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+    color: #fff;
+    font-size: 16px;
+    font-weight: 700;
+    outline: none;
+  }
+
+  .nick-input:focus {
+    border-color: var(--gold);
+  }
+
+  .btn-start {
+    width: 100%;
+    padding: 16px;
+    border: none;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #ffd60a 0%, #f59e0b 100%);
+    color: #090b16;
+    font-size: 17px;
+    font-weight: 900;
+    letter-spacing: 0.4px;
+    box-shadow: 0 6px 22px rgba(255, 214, 10, 0.45);
+    transition: transform 0.1s, opacity 0.2s;
+  }
+
+  .btn-start:active:not(:disabled) {
+    transform: scale(0.97);
+  }
+
+  .btn-start:disabled {
+    background: #27314f;
+    color: #64748b;
+    box-shadow: none;
+    cursor: not-allowed;
+  }
+
+  .rules-list {
+    font-size: 11.5px;
+    color: #cbd5e1;
+    line-height: 1.55;
+    padding-left: 16px;
+  }
+
+  .rules-list li {
+    margin-bottom: 4px;
+  }
+
+  .highlight-gold { color: var(--gold); font-weight: 800; }
+  .highlight-cyan { color: var(--cyan); font-weight: 800; }
+  .highlight-red { color: #ff6b8b; font-weight: 800; }
+
+  /* 배틀 HUD */
+  #screenBattle {
+    padding: 8px;
+    gap: 6px;
+    overflow: hidden;
+  }
+
+  .hud-panel {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 7px 10px;
+    flex-shrink: 0;
+  }
+
+  .hud-top-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 5px;
+  }
+
+  .stage-pill {
+    background: linear-gradient(90deg, var(--purple), var(--crimson));
+    color: #fff;
+    font-size: 11px;
+    font-weight: 900;
+    padding: 2px 8px;
+    border-radius: 6px;
+  }
+
+  .enemy-title {
+    font-size: 12px;
+    font-weight: 800;
+    color: #fff;
+  }
+
+  .hp-bars {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+    margin-bottom: 4px;
+  }
+
+  .bar-wrap {
+    background: #070a14;
+    border-radius: 6px;
+    padding: 3px 5px;
+    border: 1px solid #1e294b;
+  }
+
+  .bar-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    font-weight: 800;
+    margin-bottom: 2px;
+  }
+
+  .bar-track {
+    width: 100%;
+    height: 6px;
+    background: #17203d;
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .bar-fill {
+    height: 100%;
+    transition: width 0.15s ease;
+  }
+
+  .hp-player-fill { background: linear-gradient(90deg, #10b981, #34d399); }
+  .hp-enemy-fill { background: linear-gradient(90deg, #ef4444, #f97316); }
+
+  /* 대폭주 피버(RAMPAGE FEVER) 게이지 바 */
+  .rampage-strip {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 4px;
+  }
+
+  .rampage-label {
+    font-size: 10px;
+    font-weight: 900;
+    color: var(--gold);
+    white-space: nowrap;
+  }
+
+  .rampage-track {
+    flex: 1;
+    height: 6px;
+    background: #17203d;
+    border-radius: 999px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 214, 10, 0.35);
+  }
+
+  .rampage-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #f59e0b, #ffd60a, #00f5d4);
+    transition: width 0.15s ease;
+  }
+
+  .stats-strip {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    font-weight: 800;
+    color: #e2e8f0;
+  }
+
+  .orb-dots {
+    display: inline-flex;
+    gap: 3px;
+    vertical-align: middle;
+  }
+
+  .orb-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #1e293b;
+    border: 1px solid #475569;
+  }
+
+  .orb-dot.filled {
+    background: var(--cyan);
+    border-color: #fff;
+    box-shadow: 0 0 6px var(--cyan);
+  }
+
+  /* 캔버스 전장 영역 */
+  .arena-box {
+    position: relative;
+    flex: 1;
+    width: 100%;
+    min-height: 210px;
+    background: #040711;
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    touch-action: none;
+  }
+
+  #battleCanvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+    touch-action: none;
+  }
+
+  .disaster-banner {
+    position: absolute;
+    top: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: linear-gradient(90deg, #dc2626, #991b1b);
+    border: 1.5px solid #fde047;
+    color: #fff;
+    font-size: 10.5px;
+    font-weight: 900;
+    padding: 5px 11px;
+    border-radius: 999px;
+    white-space: nowrap;
+    box-shadow: 0 4px 16px rgba(220, 38, 38, 0.8);
+    z-index: 12;
+    pointer-events: none;
+    display: none;
+  }
+
+  .disaster-banner.show {
+    display: block;
+    animation: pulseBanner 0.55s infinite alternate;
+  }
+
+  .sudden-banner {
+    position: absolute;
+    top: 38px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: linear-gradient(90deg, #f59e0b, #b45309);
+    border: 1.5px solid #ffffff;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 900;
+    padding: 4px 12px;
+    border-radius: 999px;
+    white-space: nowrap;
+    box-shadow: 0 4px 16px rgba(245, 158, 11, 0.85);
+    z-index: 13;
+    pointer-events: none;
+    display: none;
+  }
+
+  .sudden-banner.show {
+    display: block;
+    animation: pulseBanner 0.4s infinite alternate;
+  }
+
+  .rampage-banner {
+    position: absolute;
+    bottom: 62px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: linear-gradient(90deg, #ffd60a, #ff2a5f);
+    border: 2px solid #ffffff;
+    color: #090b16;
+    font-size: 12px;
+    font-weight: 900;
+    padding: 4px 14px;
+    border-radius: 999px;
+    white-space: nowrap;
+    box-shadow: 0 0 20px rgba(255, 214, 10, 0.9);
+    z-index: 14;
+    pointer-events: none;
+    display: none;
+  }
+
+  .rampage-banner.show {
+    display: block;
+    animation: pulseBanner 0.3s infinite alternate;
+  }
+
+  @keyframes pulseBanner {
+    from { transform: translateX(-50%) scale(0.96); }
+    to { transform: translateX(-50%) scale(1.04); }
+  }
+
+  /* 하단 컨트롤 버튼 */
+  .controls-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  .ctrl-btn {
+    padding: 12px 6px;
+    border-radius: 11px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 800;
+    text-align: center;
+    touch-action: none;
+  }
+
+  .ctrl-btn:active, .ctrl-btn.held {
+    background: #283663;
+    border-color: var(--cyan);
+    transform: scale(0.96);
+  }
+
+  .ctrl-dash {
+    background: linear-gradient(135deg, #0284c7, #00b4d8);
+    border-color: var(--cyan);
+    color: #030712;
+    font-weight: 900;
+  }
+
+  .sub-actions {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 5px;
+    flex-shrink: 0;
+  }
+
+  .sub-btn {
+    padding: 9px 4px;
+    border-radius: 9px;
+    border: 1px solid var(--border);
+    background: #121933;
+    color: #e2e8f0;
+    font-size: 10.5px;
+    font-weight: 800;
+    text-align: center;
+  }
+
+  .sub-btn.gold-border { border-color: var(--gold); color: var(--gold); }
+  .sub-btn.purple-border { border-color: var(--purple); color: #d8b4fe; }
+  .sub-btn.pink-border { border-color: #f472b6; color: #fbcfe8; }
+  .sub-btn:disabled { opacity: 0.4; }
+
+  /* 비활성 오버레이 터치 차단 완벽 방지 */
+  .overlay {
+    display: none !important;
+    pointer-events: none !important;
+    position: fixed;
+    inset: 0;
+    background: rgba(3, 5, 14, 0.9);
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+  }
+
+  .overlay.open {
+    display: flex !important;
+    pointer-events: auto !important;
+  }
+
+  .modal-box {
+    width: 100%;
+    max-width: 430px;
+    max-height: 90dvh;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    background: var(--panel);
+    border: 1.5px solid var(--gold);
+    border-radius: 18px;
+    padding: 16px;
+    box-shadow: 0 14px 40px rgba(0, 0, 0, 0.85);
+    position: relative;
+  }
+
+  .modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .modal-title {
+    font-size: 16px;
+    font-weight: 900;
+    color: var(--gold);
+  }
+
+  .close-btn {
+    background: #273359;
+    border: none;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 6px 10px;
+    border-radius: 8px;
+  }
+
+  /* 퀴즈 모달 */
+  .quiz-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    font-weight: 800;
+    margin-bottom: 8px;
+  }
+
+  .quiz-tag {
+    background: rgba(0, 245, 212, 0.15);
+    color: var(--cyan);
+    padding: 3px 8px;
+    border-radius: 6px;
+  }
+
+  .quiz-tag.kh {
+    background: rgba(255, 214, 10, 0.18);
+    color: var(--gold);
+  }
+
+  .quiz-tag.sp {
+    background: rgba(236, 72, 153, 0.22);
+    color: #f472b6;
+    border: 1px solid rgba(244, 114, 182, 0.45);
+  }
+
+  .quiz-timer {
+    color: var(--crimson);
+    font-size: 13px;
+    font-weight: 900;
+  }
+
+  .quiz-question {
+    font-size: 15px;
+    font-weight: 800;
+    line-height: 1.48;
+    color: #fff;
+    background: #090d1f;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px;
+    margin-bottom: 10px;
+    word-break: keep-all;
+    white-space: pre-line;
+  }
+
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .opt-btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    text-align: left;
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 12px;
+    color: #fff;
+    font-size: 13.5px;
+    font-weight: 700;
+    word-break: keep-all;
+  }
+
+  .opt-btn:active {
+    border-color: var(--gold);
+    background: #222e56;
+  }
+
+  .opt-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    background: rgba(255, 214, 10, 0.18);
+    color: var(--gold);
+    font-size: 12px;
+    font-weight: 900;
+    flex-shrink: 0;
+  }
+
+  .mirror-text {
+    display: inline-block;
+    transform: scaleX(-1);
+    -webkit-transform: scaleX(-1);
+    color: #f0abfc;
+  }
+
+  .dark-seal-mask {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle 85px at 50% 45%, transparent 0%, rgba(2, 4, 12, 0.96) 100%);
+    pointer-events: none;
+    z-index: 5;
+    border-radius: 16px;
+  }
+
+  /* 즉시 오답노트 카드 전용 스타일 */
+  .error-note-box {
+    border-color: var(--crimson);
+    background: linear-gradient(180deg, #1b0d1a 0%, #0d1224 100%);
+  }
+
+  .en-section {
+    background: #080b17;
+    border: 1px solid #263156;
+    border-radius: 11px;
+    padding: 10px 12px;
+    margin-bottom: 9px;
+  }
+
+  .en-label {
+    font-size: 10.5px;
+    font-weight: 900;
+    margin-bottom: 3px;
+    display: block;
+  }
+
+  .en-value {
+    font-size: 13.5px;
+    font-weight: 800;
+    line-height: 1.45;
+    word-break: keep-all;
+    white-space: pre-line;
+  }
+
+  /* 광클 연타 오버레이 */
+  .mash-box {
+    text-align: center;
+    padding: 20px 14px;
+  }
+
+  .mash-btn {
+    width: 155px;
+    height: 155px;
+    border-radius: 50%;
+    border: 4px solid var(--gold);
+    background: radial-gradient(circle, #ff2a5f 0%, #9b1136 100%);
+    color: #fff;
+    font-size: 22px;
+    font-weight: 900;
+    margin: 14px auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 28px rgba(255, 42, 95, 0.7);
+  }
+
+  .mash-btn:active {
+    transform: scale(0.91);
+  }
+
+  /* 연타 종료 후 '띠링띠링~' 명언 & 일러스트 감상 카드 */
+  .quote-card-box {
+    text-align: center;
+    border: 2px solid var(--cyan);
+    background: linear-gradient(180deg, #121c38 0%, #090e1f 100%);
+    box-shadow: 0 0 36px rgba(0, 245, 212, 0.3);
+  }
+
+  .quote-art-stage {
+    width: 136px;
+    height: 136px;
+    margin: 6px auto 10px;
+    border-radius: 24px;
+    background: radial-gradient(circle, rgba(255, 214, 10, 0.24) 0%, rgba(15, 23, 42, 0.92) 75%);
+    border: 1.5px solid rgba(255, 214, 10, 0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: floatArt 2.2s ease-in-out infinite;
+    overflow: hidden;
+  }
+
+  @keyframes floatArt {
+    0%, 100% { transform: translateY(0px) scale(1); }
+    50% { transform: translateY(-6px) scale(1.04); }
+  }
+
+  .quote-text-box {
+    background: #070b17;
+    border: 1px solid #26345c;
+    border-radius: 13px;
+    padding: 13px 12px;
+    margin-bottom: 12px;
+  }
+
+  .lock-bar-wrap {
+    width: 100%;
+    height: 6px;
+    background: #17203d;
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 8px;
+  }
+
+  .lock-bar-fill {
+    height: 100%;
+    width: 100%;
+    background: linear-gradient(90deg, var(--cyan), var(--gold));
+    transition: width 0.08s linear;
+  }
+
+  /* 상점 & 대장간 리스트 */
+  .item-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    background: #0b1022;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px;
+    margin-bottom: 8px;
+  }
+
+  .item-info h4 {
+    font-size: 13px;
+    font-weight: 800;
+    color: #fff;
+    margin-bottom: 2px;
+  }
+
+  .item-info p {
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  .buy-btn {
+    background: linear-gradient(135deg, var(--gold), var(--amber));
+    color: #090b16;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 11px;
+    font-size: 12px;
+    font-weight: 900;
+    flex-shrink: 0;
+  }
+
+  .buy-btn:disabled {
+    background: #283252;
+    color: #64748b;
+  }
+
+  /* 보너스!!! 전면 플래시 배너 */
+  .bonus-flash-screen {
+    background: radial-gradient(circle, #ffd60a 0%, #f59e0b 45%, #7c2d12 100%);
+    text-align: center;
+    padding: 30px 16px;
+    border-radius: 20px;
+    border: 3px solid #fff;
+    animation: bonusZoom 0.5s ease-out;
+  }
+
+  @keyframes bonusZoom {
+    0% { transform: scale(0.5); opacity: 0; }
+    70% { transform: scale(1.08); opacity: 1; }
+    100% { transform: scale(1); }
+  }
+
+  /* 토스트 알림 */
+  .toast-msg {
+    position: fixed;
+    top: 54px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(15, 23, 42, 0.96);
+    border: 1.5px solid var(--gold);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 8px 14px;
+    border-radius: 999px;
+    z-index: 200;
+    pointer-events: none;
+    display: none;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.7);
+    white-space: nowrap;
+  }
+
+  .toast-msg.show {
+    display: block;
+  }
+
+  /* 순위표 & 업적 */
+  .rank-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 9px 10px;
+    background: #0a0f21;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: 6px;
+    font-size: 12.5px;
+  }
+
+  .badge-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .badge-card {
+    background: #0a0f21;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 9px;
+    text-align: center;
+    opacity: 0.4;
+  }
+
+  .badge-card.unlocked {
+    opacity: 1;
+    border-color: var(--gold);
+    background: rgba(255, 214, 10, 0.08);
+  }
+</style>
+</head>
+<body>
+
+<div id="app">
+  <div id="toast" class="toast-msg">알림</div>
+
+  <!-- 상단 네비게이션 -->
+  <header class="top-nav">
+    <div class="brand-title">🔥 역사 대폭주: 100 스테이지</div>
+    <div class="nav-btns">
+      <button type="button" class="btn-mini" id="btnRankTop">🏆 순위</button>
+      <button type="button" class="btn-mini" id="btnBadgeTop">🎖️ 업적</button>
+      <button type="button" class="btn-mini" id="btnSoundToggle">🔊</button>
+    </div>
+  </header>
+
+  <!-- 1. 시작 화면 -->
+  <section id="screenHome" class="screen active">
+    <div class="hero-banner">
+      <div class="hero-badge">HISTORY RAMPAGE 100 · 시공간 돌파 하이퍼 액션</div>
+      <h1>역사 대폭주: 100 스테이지</h1>
+      <p>시공간 균열을 질주하며 한국사·세계사·스페셜 퀴즈로 100 스테이지 대마왕을 격파하라!</p>
+    </div>
+
+    <div class="card-box">
+      <label class="input-label" for="inputNickname">도전자 닉네임 (반 + 번호 + 이름)</label>
+      <input type="text" id="inputNickname" class="nick-input" placeholder="예: 20315 홍길동" maxlength="16" autocomplete="off">
+    </div>
+
+    <button type="button" id="btnStart" class="btn-start">🔥 START (STAGE 1 대폭주 출격)</button>
+
+    <div class="card-box">
+      <div style="font-size:12px; font-weight:900; color:var(--gold); margin-bottom:6px;">⚡ 시공간 대폭주 생존 수칙</div>
+      <ul class="rules-list">
+        <li><span class="highlight-gold">한국사 · 세계사 · 전과목 스페셜</span> 퀴즈 정답 후 3초 연타로 적과 보스를 날려버리세요!</li>
+        <li>오브와 정답으로 <span class="highlight-gold">대폭주 피버 게이지</span>가 100% 차면 무적 황금 돌진이 발동해 장애물을 전부 박살 냅니다!</li>
+        <li><span class="highlight-red">STAGE 15 이상</span>부터는 <span class="highlight-red">1문제만 틀려도 즉시 대자연 잡도리 타임</span>이 발동합니다!</li>
+        <li>전투 중 <span class="highlight-cyan">2% 확률 '지연우의 축복'</span> 천사 강림 시 HP 100% 완전 회복 & 재난 정화!</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 2. 배틀 화면 -->
+  <section id="screenBattle" class="screen">
+    <div class="hud-panel">
+      <div class="hud-top-row">
+        <span class="stage-pill" id="hudFloor">STAGE 1 / 100</span>
+        <span class="enemy-title" id="hudEnemyName">1스테이지 수문장</span>
+        <span style="font-size:11px; font-weight:900; color:var(--gold);" id="hudScore">0점</span>
+      </div>
+
+      <div class="hp-bars">
+        <div class="bar-wrap">
+          <div class="bar-label">
+            <span style="color:#34d399;">내 HP</span>
+            <span id="hudPlayerHpText">100 / 100</span>
+          </div>
+          <div class="bar-track"><div id="hudPlayerHpBar" class="bar-fill hp-player-fill" style="width:100%;"></div></div>
+        </div>
+        <div class="bar-wrap">
+          <div class="bar-label">
+            <span style="color:#fb7185;">적 HP</span>
+            <span id="hudEnemyHpText">22 / 22</span>
+          </div>
+          <div class="bar-track"><div id="hudEnemyHpBar" class="bar-fill hp-enemy-fill" style="width:100%;"></div></div>
+        </div>
+      </div>
+
+      <!-- 대폭주 피버(RAMPAGE FEVER) 게이지 -->
+      <div class="rampage-strip">
+        <span class="rampage-label">🔥 대폭주 게이지</span>
+        <div class="rampage-track"><div id="hudRampageBar" class="rampage-fill"></div></div>
+        <span id="hudRampageText" style="font-size:10px; font-weight:900; color:var(--cyan);">0%</span>
+      </div>
+
+      <div class="stats-strip">
+        <span>⚔️ 공격 <strong id="hudAtk" style="color:var(--gold);">10</strong></span>
+        <span>💰 <strong id="hudGold" style="color:var(--gold);">60G</strong></span>
+        <span>🔥 <strong id="hudCombo" style="color:var(--cyan);">0</strong>콤보</span>
+        <span>전기 <span class="orb-dots" id="hudOrbs"><i class="orb-dot"></i><i class="orb-dot"></i><i class="orb-dot"></i></span></span>
+      </div>
+    </div>
+
+    <div class="arena-box" id="arenaBox">
+      <div id="disasterBanner" class="disaster-banner">⚠️ 대자연 잡도리 타임!</div>
+      <div id="suddenBanner" class="sudden-banner">🚨 돌발 경보! 거대 장애물 러시!!</div>
+      <div id="rampageBanner" class="rampage-banner">⚡ RAMPAGE FEVER! 무적 황금 대폭주 돌진!! ⚡</div>
+      <canvas id="battleCanvas"></canvas>
+    </div>
+
+    <div class="controls-grid">
+      <button type="button" class="ctrl-btn" id="btnMoveLeft">◀ 왼쪽</button>
+      <button type="button" class="ctrl-btn ctrl-dash" id="btnDash">⚡ 회피 대시</button>
+      <button type="button" class="ctrl-btn" id="btnMoveRight">오른쪽 ▶</button>
+    </div>
+
+    <div class="sub-actions">
+      <button type="button" class="sub-btn gold-border" id="btnOpenForge">⚒️ 무기진화</button>
+      <button type="button" class="sub-btn gold-border" id="btnOpenShop">🛒 보급상점</button>
+      <button type="button" class="sub-btn purple-border" id="btnUseHero">🦸 영웅(<span id="hudHeroCount">0</span>)</button>
+      <button type="button" class="sub-btn pink-border" id="btnUseBlessing">✨ 축복(1)</button>
+    </div>
+  </section>
+
+  <!-- 3. 결과 화면 -->
+  <section id="screenResult" class="screen">
+    <div class="hero-banner">
+      <div class="hero-badge" id="resBadge">RAMPAGE REPORT</div>
+      <h1 id="resTitle">대폭주 종료!</h1>
+      <p id="resSummary" style="font-size:13px; color:#fff; margin-top:6px;"></p>
+    </div>
+
+    <div class="card-box" style="flex:1; overflow-y:auto;">
+      <div style="font-size:13px; font-weight:900; color:#ff6b8b; margin-bottom:8px;">📋 이번 도전 오답 목록</div>
+      <div id="wrongList" style="font-size:12px; color:#cbd5e1; line-height:1.5;"></div>
+    </div>
+
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+      <button type="button" class="btn-start" style="font-size:14px; padding:12px;" id="btnResultRank">🏆 순위표 보기</button>
+      <button type="button" class="btn-start" style="font-size:14px; padding:12px; background:linear-gradient(135deg,#00f5d4,#0284c7);" id="btnRestart">🔄 STAGE 1 재도전</button>
+    </div>
+  </section>
+</div>
+
+<!-- ==================== 오버레이 모달들 ==================== -->
+
+<!-- A. 퀴즈 공격 모달 (해설·스포일러 없음) -->
+<div id="overlayQuiz" class="overlay">
+  <div class="modal-box" id="quizModalBox">
+    <div id="darkSealMask" class="dark-seal-mask" style="display:none;"></div>
+    <div class="quiz-meta">
+      <span class="quiz-tag" id="quizTopic">한국사</span>
+      <span id="quizGimmickTag" style="color:#f0abfc;"></span>
+      <span class="quiz-timer" id="quizTimerText">12.0s</span>
+    </div>
+    <div class="quiz-question" id="quizQuestionText">문제 내용</div>
+    <div class="options-list" id="quizOptions"></div>
+  </div>
+</div>
+
+<!-- A-2. 문제 풀이 직후 즉시 오답노트 모달 -->
+<div id="overlayErrorNote" class="overlay">
+  <div class="modal-box error-note-box">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+      <span id="enBadge" style="background:rgba(255,42,95,0.22); border:1px solid var(--crimson); color:#ff85a2; font-size:11px; font-weight:900; padding:3px 9px; border-radius:6px;">❌ 즉시 오답노트</span>
+      <span id="enDamageTag" style="font-size:12px; font-weight:900; color:var(--crimson);">-35 HP</span>
+    </div>
+
+    <div class="en-section">
+      <span class="en-label" style="color:var(--cyan);">📌 출제 문제</span>
+      <div class="en-value" id="enQuestionText" style="color:#ffffff;">문제 내용</div>
+    </div>
+
+    <div class="en-section" style="border-color:rgba(255,42,95,0.5);">
+      <span class="en-label" style="color:#ff6b8b;">✖ 내가 선택한 답</span>
+      <div class="en-value" id="enUserChoiceText" style="color:#fda4af;">선택한 보기</div>
+    </div>
+
+    <div class="en-section" style="border-color:rgba(16,185,129,0.55); background:rgba(16,185,129,0.08);">
+      <span class="en-label" style="color:#34d399;">⭕ 정확한 정답</span>
+      <div class="en-value" id="enCorrectChoiceText" style="color:#6ee7b7; font-size:14.5px;">정답 보기</div>
+    </div>
+
+    <div id="enDisasterNotice" style="display:none; background:rgba(220,38,38,0.25); border:1px solid #fde047; color:#fef08a; font-size:11.5px; font-weight:900; padding:8px; border-radius:10px; text-align:center; margin-bottom:10px;">
+      ⚠️ 경고! 확인을 누르면 대자연 잡도리 타임(시야 방해 + 조종 감속)이 발동합니다!
+    </div>
+
+    <button type="button" class="btn-start" id="btnConfirmErrorNote" style="font-size:15px; padding:13px;">
+      확인했어요 (계속하기) ▶
+    </button>
+  </div>
+</div>
+
+<!-- B. 정답 후 3초 광클 연타 모달 -->
+<div id="overlayMash" class="overlay">
+  <div class="modal-box mash-box">
+    <div style="font-size:14px; font-weight:900; color:var(--cyan);">💥 정답 적중! 필살 대폭주 충전!</div>
+    <div style="font-size:20px; font-weight:900; color:var(--gold); margin-top:4px;" id="mashWeaponTitle">무기 연타!</div>
+    <button type="button" class="mash-btn" id="btnMashTap">
+      <span>연타!!</span>
+      <span style="font-size:14px; margin-top:4px;" id="mashCountText">0회 (100%)</span>
+    </button>
+    <div style="font-size:14px; font-weight:900; color:#fff;" id="mashTimeText">남은 시간: 3.0초</div>
+  </div>
+</div>
+
+<!-- B-2. 광클 연타 종료 후 '띠링띠링~' 알림 + 터치 잠금 쿨다운 + 쌤들 명언 & 특수 일러스트 감상 카드 -->
+<div id="overlayQuoteCard" class="overlay">
+  <div class="modal-box quote-card-box">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+      <span style="background:rgba(0,245,212,0.16); border:1px solid var(--cyan); color:var(--cyan); font-size:10.5px; font-weight:900; padding:3px 9px; border-radius:999px;">🔔 띠링띠링~ 필살 폭발 적중!</span>
+      <span id="quoteDamageBadge" style="font-size:12px; font-weight:900; color:var(--gold);">💣 25 DMG!</span>
+    </div>
+
+    <div class="quote-art-stage" id="quoteArtStage"></div>
+
+    <div class="quote-text-box">
+      <div id="quoteTitleTag" style="font-size:12px; font-weight:900; color:var(--gold); margin-bottom:5px;">📜 오늘의 한마디</div>
+      <p id="quoteMainText" style="font-size:15.5px; font-weight:900; color:#ffffff; line-height:1.5; word-break:keep-all;"></p>
+      <div id="quoteSubText" style="font-size:11.5px; font-weight:700; color:var(--cyan); margin-top:6px;"></div>
+    </div>
+
+    <div class="lock-bar-wrap" id="quoteLockBarWrap">
+      <div class="lock-bar-fill" id="quoteLockBarFill"></div>
+    </div>
+
+    <button type="button" class="btn-start" id="btnQuoteContinue" disabled style="font-size:15px; padding:13px;">
+      잠시 후 열립니다... (1.2초)
+    </button>
+  </div>
+</div>
+
+<!-- C. 스테이지간 슬롯머신 룰렛 모달 -->
+<div id="overlayRoulette" class="overlay">
+  <div class="modal-box" style="text-align:center;">
+    <div style="font-size:13px; font-weight:800; color:var(--cyan); margin-bottom:6px;">🎰 다음 스테이지 돌발 변수 추첨</div>
+    <div id="rouletteDisplay" style="font-size:19px; font-weight:900; color:var(--gold); background:#080c1a; border:1.5px solid var(--gold); border-radius:12px; padding:18px 10px; margin-bottom:10px;">
+      추첨 중...
+    </div>
+    <p id="rouletteDesc" style="font-size:12.5px; color:#cbd5e1; margin-bottom:14px;"></p>
+    <button type="button" class="btn-start" style="font-size:15px; padding:12px;" id="btnRouletteConfirm">확인 및 스테이지 돌입 ▶</button>
+  </div>
+</div>
+
+<!-- D. 무기 진화 대장간 모달 -->
+<div id="overlayForge" class="overlay">
+  <div class="modal-box">
+    <div class="modal-header">
+      <span class="modal-title">⚒️ 무기 진화 대장간</span>
+      <button type="button" class="close-btn" id="btnCloseForge">닫기</button>
+    </div>
+    <div style="font-size:12px; color:#cbd5e1; margin-bottom:10px;">보유 골드: <strong style="color:var(--gold);" id="forgeGoldText">0G</strong></div>
+    <div id="forgeList"></div>
+  </div>
+</div>
+
+<!-- E. 보급 상점 모달 -->
+<div id="overlayShop" class="overlay">
+  <div class="modal-box">
+    <div class="modal-header">
+      <span class="modal-title" id="shopTitle">🛒 대폭주 보급 상점</span>
+      <button type="button" class="close-btn" id="btnCloseShop">전투 복귀</button>
+    </div>
+    <div style="font-size:12px; color:#cbd5e1; margin-bottom:10px;">보유 골드: <strong style="color:var(--gold);" id="shopGoldText">0G</strong></div>
+    <div id="shopList"></div>
+  </div>
+</div>
+
+<!-- F. 보스 격파 후 가위바위보 골드 2배 도박 모달 -->
+<div id="overlayGamble" class="overlay">
+  <div class="modal-box" style="text-align:center;">
+    <div style="font-size:16px; font-weight:900; color:var(--gold); margin-bottom:6px;">🎲 보스 전리품 더블 오어 낫싱!</div>
+    <p style="font-size:12.5px; color:#cbd5e1; margin-bottom:12px;">보유 골드(<strong id="gambleGoldText" style="color:var(--gold);">0G</strong>)를 걸고 가위바위보!<br>승리 시 <strong>골드 2배</strong> / 패배 시 <strong>절반 증발</strong></p>
+    <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; margin-bottom:10px;">
+      <button type="button" class="ctrl-btn" data-rps="0">✌️ 가위</button>
+      <button type="button" class="ctrl-btn" data-rps="1">✊ 바위</button>
+      <button type="button" class="ctrl-btn" data-rps="2">🖐️ 보</button>
+    </div>
+    <button type="button" class="close-btn" style="width:100%; padding:10px;" id="btnSkipGamble">도박 건너뛰기</button>
+  </div>
+</div>
+
+<!-- G. 보너스!!! 전면 플래시 및 보너스 퀴즈 모달 -->
+<div id="overlayBonusFlash" class="overlay">
+  <div class="bonus-flash-screen">
+    <div style="font-size:44px; font-weight:900; color:#fff; text-shadow:0 4px 12px rgba(0,0,0,0.6);">🚨 보너스!!! 🚨</div>
+    <div style="font-size:15px; font-weight:800; color:#fef08a; margin-top:8px;">황금 찬스 문제 출현!</div>
+  </div>
+</div>
+
+<div id="overlayBonusQuiz" class="overlay">
+  <div class="modal-box" style="border-color:var(--cyan);">
+    <div class="modal-header">
+      <span class="modal-title" style="color:var(--cyan);">🌟 돌발 보너스 문제</span>
+      <span style="font-size:11px; color:var(--gold); font-weight:800;">정답 시 +5 스테이지 점프 & +3,000G!</span>
+    </div>
+    <div class="quiz-question" id="bonusQuestionText">보너스 질문</div>
+    <div id="bonusOptions" class="options-list"></div>
+    <div id="bonusSubjectiveWrap" style="display:none; flex-direction:column; gap:8px;">
+      <input type="text" id="bonusSubjectiveInput" class="nick-input" placeholder="성함을 입력하세요">
+      <button type="button" class="btn-start" style="font-size:14px; padding:12px;" id="btnBonusSubjectiveSubmit">정답 제출</button>
+    </div>
+  </div>
+</div>
+
+<!-- H. 시네마틱 컷인 모달 (무기 진화, 지연우의 축복, 영웅 소환, 안마봉 박살내는 이주은T, 개구리 극혐) -->
+<div id="overlayCutscene" class="overlay">
+  <div class="modal-box" style="text-align:center; padding:12px;">
+    <div id="cutsceneHeader" style="font-size:16px; font-weight:900; color:var(--gold); margin-bottom:8px;">연출</div>
+    <canvas id="cutsceneCanvas" width="380" height="230" style="width:100%; height:210px; background:#050814; border-radius:12px; border:1px solid var(--border); display:block; margin-bottom:10px;"></canvas>
+    <p id="cutsceneDesc" style="font-size:13px; font-weight:800; color:#fff; margin-bottom:12px;"></p>
+    <button type="button" class="btn-start" style="font-size:14px; padding:11px;" id="btnCloseCutscene">계속하기 ▶</button>
+  </div>
+</div>
+
+<!-- I. 순위표 모달 -->
+<div id="overlayRank" class="overlay">
+  <div class="modal-box">
+    <div class="modal-header">
+      <span class="modal-title">🏆 실제 도전자 명예의 전당</span>
+      <button type="button" class="close-btn" id="btnCloseRank">닫기</button>
+    </div>
+    <div id="rankList"></div>
+  </div>
+</div>
+
+<!-- J. 업적 도감 모달 -->
+<div id="overlayBadges" class="overlay">
+  <div class="modal-box">
+    <div class="modal-header">
+      <span class="modal-title">🎖️ 12종 대폭주 업적 도감</span>
+      <button type="button" class="close-btn" id="btnCloseBadges">닫기</button>
+    </div>
+    <div class="badge-grid" id="badgeGrid"></div>
+  </div>
+</div>
+
+<script>
+(function() {
+  'use strict';
+
+  /* =========================================================
+     1. iOS Safari 터치 & 클릭 통합 바인딩 + 안전 스토리지
+  ========================================================= */
+  const memStorage = {};
+  const safeStore = {
+    get(key) {
+      try {
+        return window.localStorage.getItem(key);
+      } catch (e) {
+        return Object.prototype.hasOwnProperty.call(memStorage, key) ? memStorage[key] : null;
+      }
+    },
+    set(key, val) {
+      try {
+        window.localStorage.setItem(key, val);
+      } catch (e) {
+        memStorage[key] = String(val);
+      }
+    }
+  };
+
+  function bindTap(el, handler) {
+    if (!el) return;
+    let lastTime = 0;
+    const fire = (e) => {
+      if (el.disabled) return;
+      const now = Date.now();
+      if (now - lastTime < 260) return;
+      lastTime = now;
+      if (e && e.type === 'touchend' && e.cancelable) {
+        e.preventDefault();
+      }
+      unlockAudio();
+      handler(e);
+    };
+    el.addEventListener('touchend', fire, { passive: false });
+    el.addEventListener('click', fire);
+  }
+
+  /* =========================================================
+     2. Web Audio API 사운드 + 베토벤 바이러스 BGM + 특수효과음
+  ========================================================= */
+  let audioCtx = null;
+  let soundEnabled = true;
+
+  function unlockAudio() {
+    if (!soundEnabled) return;
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      if (!audioCtx) audioCtx = new AC();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+    } catch (e) {}
+  }
+
+  function playTone(freq, type, duration, vol = 0.15, delay = 0, endFreq = null) {
+    if (!soundEnabled) return;
+    unlockAudio();
+    if (!audioCtx) return;
+    try {
+      const now = audioCtx.currentTime + delay;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, now);
+      if (endFreq !== null) {
+        osc.frequency.exponentialRampToValueAtTime(Math.max(20, endFreq), now + duration);
+      }
+      gain.gain.setValueAtTime(vol, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + duration);
+    } catch (e) {}
+  }
+
+  function playNoise(duration, vol = 0.15, filterFreq = 800, filterType = 'lowpass', delay = 0, endFreq = null) {
+    if (!soundEnabled) return;
+    unlockAudio();
+    if (!audioCtx) return;
+    try {
+      const now = audioCtx.currentTime + delay;
+      const bufferSize = Math.floor(audioCtx.sampleRate * duration);
+      const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+      const data = buffer.getChannelData(0);
+      for (let i = 0; i < bufferSize; i++) data[i] = Math.random() * 2 - 1;
+      const noise = audioCtx.createBufferSource();
+      noise.buffer = buffer;
+      const filter = audioCtx.createBiquadFilter();
+      filter.type = filterType;
+      filter.frequency.setValueAtTime(filterFreq, now);
+      if (endFreq !== null) {
+        filter.frequency.exponentialRampToValueAtTime(Math.max(40, endFreq), now + duration);
+      }
+      const gain = audioCtx.createGain();
+      gain.gain.setValueAtTime(vol, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+      noise.connect(filter);
+      filter.connect(gain);
+      gain.connect(audioCtx.destination);
+      noise.start(now);
+    } catch (e) {}
+  }
+
+  /* 베토벤 바이러스 (Beethoven Virus - G minor / C minor 질주 신스 테마) */
+  const BEETHOVEN_VIRUS_SEQ = [
+    { f: 392.00, b: 392.00, d: 0.14 },
+    { f: 466.16, b: 0,      d: 0.14 },
+    { f: 587.33, b: 392.00, d: 0.14 },
+    { f: 783.99, b: 0,      d: 0.28 },
+    { f: 739.99, b: 392.00, d: 0.14 },
+    { f: 783.99, b: 0,      d: 0.14 },
+    { f: 880.00, b: 392.00, d: 0.14 },
+    { f: 783.99, b: 0,      d: 0.14 },
+    { f: 739.99, b: 392.00, d: 0.14 },
+    { f: 659.25, b: 0,      d: 0.14 },
+    { f: 587.33, b: 392.00, d: 0.28 },
+
+    { f: 523.25, b: 261.63, d: 0.14 },
+    { f: 622.25, b: 0,      d: 0.14 },
+    { f: 783.99, b: 261.63, d: 0.14 },
+    { f: 1046.50,b: 0,      d: 0.28 },
+    { f: 987.77, b: 261.63, d: 0.14 },
+    { f: 1046.50,b: 0,      d: 0.14 },
+    { f: 1174.66,b: 261.63, d: 0.14 },
+    { f: 1046.50,b: 0,      d: 0.14 },
+    { f: 987.77, b: 261.63, d: 0.14 },
+    { f: 880.00, b: 0,      d: 0.14 },
+    { f: 783.99, b: 261.63, d: 0.28 },
+
+    { f: 698.46, b: 349.23, d: 0.14 },
+    { f: 622.25, b: 0,      d: 0.14 },
+    { f: 587.33, b: 349.23, d: 0.14 },
+    { f: 523.25, b: 0,      d: 0.14 },
+    { f: 622.25, b: 311.13, d: 0.14 },
+    { f: 587.33, b: 0,      d: 0.14 },
+    { f: 523.25, b: 311.13, d: 0.14 },
+    { f: 466.16, b: 0,      d: 0.14 },
+    { f: 440.00, b: 293.66, d: 0.14 },
+    { f: 466.16, b: 0,      d: 0.14 },
+    { f: 523.25, b: 293.66, d: 0.14 },
+    { f: 587.33, b: 0,      d: 0.28 },
+
+    { f: 622.25, b: 261.63, d: 0.14 },
+    { f: 587.33, b: 0,      d: 0.14 },
+    { f: 523.25, b: 293.66, d: 0.14 },
+    { f: 466.16, b: 0,      d: 0.14 },
+    { f: 440.00, b: 293.66, d: 0.14 },
+    { f: 392.00, b: 0,      d: 0.14 },
+    { f: 369.99, b: 293.66, d: 0.14 },
+    { f: 440.00, b: 0,      d: 0.14 },
+    { f: 392.00, b: 196.00, d: 0.42 }
+  ];
+
+  const bgm = {
+    playing: false,
+    stepIdx: 0,
+    timerId: null,
+    start() {
+      if (this.playing) return;
+      this.playing = true;
+      this.stepIdx = 0;
+      this.tick();
+    },
+    stop() {
+      this.playing = false;
+      clearTimeout(this.timerId);
+      this.timerId = null;
+    },
+    tick() {
+      if (!this.playing) return;
+      const note = BEETHOVEN_VIRUS_SEQ[this.stepIdx % BEETHOVEN_VIRUS_SEQ.length];
+      this.stepIdx += 1;
+
+      if (soundEnabled && !state.paused) {
+        const pitchBoost = state.rampageTimer > 0 ? 1.06 : 1.0;
+        playTone(note.f * pitchBoost, 'sawtooth', note.d * 0.92, 0.052, 0);
+        playTone(note.f * 1.003 * pitchBoost, 'triangle', note.d * 0.92, 0.042, 0);
+        if (note.b > 0) {
+          playTone(note.b * 0.5, 'square', 0.11, 0.052, 0);
+        }
+      }
+
+      const tempoScale = state.rampageTimer > 0 ? 0.85 : 1.0;
+      this.timerId = setTimeout(() => this.tick(), note.d * 1000 * tempoScale);
+    }
+  };
+
+  function triggerDualVibration(pattern = [150, 60, 200], strong = false) {
+    try {
+      if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
+        navigator.vibrate(pattern);
+      }
+    } catch (e) {}
+
+    const appEl = document.getElementById('app');
+    if (appEl && !strong) {
+      appEl.classList.remove('app-shake-once');
+      void appEl.offsetWidth;
+      appEl.classList.add('app-shake-once');
+      setTimeout(() => appEl.classList.remove('app-shake-once'), 440);
+    }
+
+    playTone(58, 'sine', strong ? 0.55 : 0.22, strong ? 0.28 : 0.18, 0, 28);
+    playTone(42, 'triangle', strong ? 0.65 : 0.25, strong ? 0.24 : 0.15, 0.08, 24);
+  }
+
+  const SFX = {
+    click() { playTone(740, 'sine', 0.06, 0.12, 0, 980); },
+    orb() {
+      playTone(987.77, 'sine', 0.09, 0.14, 0);
+      playTone(1318.51, 'sine', 0.12, 0.15, 0.04);
+      playTone(1760.00, 'triangle', 0.16, 0.11, 0.08);
+    },
+    dash() {
+      playTone(320, 'triangle', 0.16, 0.18, 0, 1250);
+      playNoise(0.14, 0.16, 2200, 'bandpass', 0, 600);
+    },
+    rampageStart() {
+      [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((f, i) => {
+        playTone(f, 'sawtooth', 0.22, 0.18, i * 0.05, f * 1.15);
+      });
+      triggerDualVibration([150, 40, 220], false);
+    },
+    ddiringDdiring() {
+      playTone(987.77, 'sine', 0.14, 0.18, 0.00);
+      playTone(1318.51, 'sine', 0.34, 0.20, 0.09);
+      playTone(987.77, 'sine', 0.14, 0.18, 0.34);
+      playTone(1318.51, 'sine', 0.48, 0.22, 0.43);
+      playTone(2637.02, 'sine', 0.38, 0.08, 0.43);
+    },
+    bombExplosion() {
+      playTone(135, 'sawtooth', 0.65, 0.34, 0, 24);
+      playTone(95, 'sine', 0.78, 0.36, 0.03, 20);
+      playNoise(0.75, 0.38, 950, 'lowpass', 0, 110);
+      playNoise(0.35, 0.24, 3200, 'bandpass', 0.02, 400);
+      triggerDualVibration([220, 40, 320], true);
+    },
+    chickSmash() {
+      playTone(1550, 'sine', 0.11, 0.24, 0, 1950);
+      playNoise(0.32, 0.36, 2900, 'bandpass', 0.12, 260);
+      playTone(170, 'sawtooth', 0.38, 0.32, 0.14, 34);
+      triggerDualVibration([190, 40, 260], true);
+    },
+    frogHorror() {
+      playTone(190, 'sawtooth', 0.18, 0.22, 0, 110);
+      playTone(620, 'sawtooth', 0.55, 0.26, 0.20, 1380);
+      playTone(580, 'triangle', 0.50, 0.20, 0.22, 1290);
+      triggerDualVibration([120, 40, 120, 40, 200], true);
+    },
+    laserCharge() {
+      playTone(220, 'sawtooth', 0.85, 0.16, 0, 1150);
+      playTone(330, 'sine', 0.85, 0.14, 0, 1450);
+    },
+    laserFire() {
+      playTone(880, 'sawtooth', 0.55, 0.26, 0, 140);
+      playTone(110, 'square', 0.65, 0.24, 0, 45);
+      playNoise(0.6, 0.28, 1600, 'bandpass', 0, 280);
+      triggerDualVibration([180, 50, 260, 50, 220], true);
+    },
+    suddenAlert() {
+      playTone(880, 'square', 0.12, 0.18, 0);
+      playTone(620, 'square', 0.12, 0.18, 0.13);
+      playTone(940, 'square', 0.16, 0.20, 0.26);
+    },
+    hit() {
+      playTone(150, 'sawtooth', 0.24, 0.25, 0, 42);
+      playNoise(0.22, 0.24, 420, 'lowpass', 0, 90);
+      triggerDualVibration([140, 40, 160], false);
+    },
+    wrong() {
+      playTone(210, 'sawtooth', 0.24, 0.24, 0, 120);
+      playTone(145, 'sawtooth', 0.36, 0.26, 0.14, 68);
+      playNoise(0.25, 0.22, 320);
+      triggerDualVibration([160, 60, 180], false);
+    },
+    forge() {
+      [0, 0.28, 0.56].forEach((d, i) => {
+        playTone(960 + i * 240, 'square', 0.14, 0.20, d, 420);
+        playNoise(0.12, 0.22, 2600, 'highpass', d);
+      });
+      playTone(1046, 'triangle', 0.5, 0.22, 0.85);
+      playTone(1318, 'triangle', 0.6, 0.22, 0.95);
+    },
+    blessing() {
+      const notes = [523.25, 659.25, 783.99, 1046.5, 1318.5, 1567.98, 2093.0];
+      notes.forEach((n, idx) => playTone(n, 'sine', 0.52, 0.18, idx * 0.07));
+      playTone(523.25, 'triangle', 1.25, 0.16, 0.5);
+      playTone(659.25, 'triangle', 1.25, 0.16, 0.5);
+      playTone(783.99, 'triangle', 1.25, 0.16, 0.5);
+      playTone(1046.5, 'sine', 1.25, 0.15, 0.55);
+    },
+    heroKilbangwon() {
+      playNoise(0.3, 0.25, 1500, 'highpass', 0);
+      playTone(110, 'sawtooth', 0.45, 0.28, 0.25, 36);
+      playNoise(0.45, 0.32, 260, 'lowpass', 0.35);
+      triggerDualVibration([200, 50, 260], true);
+    },
+    heroYisunsin() {
+      playTone(130, 'triangle', 0.3, 0.22, 0);
+      playTone(130, 'triangle', 0.3, 0.22, 0.25);
+      playTone(392, 'sawtooth', 0.5, 0.18, 0.5);
+      playNoise(0.45, 0.28, 300, 'lowpass', 0.65);
+      triggerDualVibration([150, 50, 150, 50, 250], true);
+    },
+    bonusFanfare() {
+      const seq = [523, 659, 784, 1046, 784, 1046];
+      seq.forEach((f, i) => playTone(f, 'square', 0.16, 0.15, i * 0.11));
+    },
+    disasterAlarm(soundKind) {
+      triggerDualVibration([240, 70, 280, 70, 360], true);
+      if (soundKind === 'LIGHTNING') {
+        playNoise(0.18, 0.36, 3800, 'highpass', 0, 900);
+        playTone(1200, 'sawtooth', 0.14, 0.26, 0.02, 110);
+        playNoise(1.45, 0.34, 240, 'lowpass', 0.16, 65);
+        playTone(62, 'sawtooth', 1.3, 0.26, 0.18, 28);
+      } else if (soundKind === 'ROCKFALL') {
+        playNoise(1.4, 0.28, 420, 'lowpass', 0, 140);
+        [0.12, 0.42, 0.78, 1.12].forEach((t, idx) => {
+          playTone(125 - idx * 14, 'triangle', 0.24, 0.30, t, 32);
+          playNoise(0.22, 0.32, 300, 'lowpass', t, 75);
+        });
+      } else {
+        playNoise(0.85, 0.30, 320, 'bandpass', 0, 1600);
+        playNoise(1.25, 0.32, 1450, 'lowpass', 0.65, 220);
+        playTone(70, 'sine', 1.5, 0.20, 0.2, 34);
+      }
+    }
+  };
+
+  /* =========================================================
+     3. 쌤들 8분 특급 명언 & 안마봉 박살내는 이주은T / 개구리 극혐 특수 카드
+  ========================================================= */
+  const QUOTE_CARDS = [
+    {
+      tag: '🔥 지연우T의 특급 응원',
+      quote: '"빠사가리들아 포기하지마"',
+      sub: '— 100 스테이지까지 끝까지 대폭주하자! 할 수 있다!',
+      svg: `<svg viewBox="0 0 100 100" width="90" height="90"><circle cx="50" cy="50" r="44" fill="#311042" stroke="#ffd60a" stroke-width="3"/><text x="50" y="48" font-size="34" text-anchor="middle" dominant-baseline="middle">🔥💪</text><text x="50" y="76" font-size="11" font-weight="900" fill="#fde047" text-anchor="middle">지연우T</text></svg>`
+    },
+    {
+      tag: '🌸 손혜민T의 다정 멘트',
+      quote: '"연우얌 ^_^"',
+      sub: '— 훈훈한 미소와 함께 대폭주 게이지 상승!',
+      svg: `<svg viewBox="0 0 100 100" width="90" height="90"><circle cx="50" cy="50" r="44" fill="#1e1b4b" stroke="#f472b6" stroke-width="3"/><text x="50" y="48" font-size="34" text-anchor="middle" dominant-baseline="middle">🌸😊</text><text x="50" y="76" font-size="11" font-weight="900" fill="#fbcfe8" text-anchor="middle">손혜민T</text></svg>`
+    },
+    {
+      tag: '⚡ 전상아T의 극한 돌파',
+      quote: '"정신력으로 버텨!!!!!"',
+      sub: '— 멘탈 꽉 붙잡고 다음 스테이지도 뚫어버려!',
+      svg: `<svg viewBox="0 0 100 100" width="90" height="90"><circle cx="50" cy="50" r="44" fill="#3f0d12" stroke="#ff2a5f" stroke-width="3"/><text x="50" y="48" font-size="34" text-anchor="middle" dominant-baseline="middle">⚡😤</text><text x="50" y="76" font-size="11" font-weight="900" fill="#fda4af" text-anchor="middle">전상아T</text></svg>`
+    },
+    {
+      tag: '😎 신유진T의 팩트 폭격',
+      quote: '"ㅈㄹ하지마"',
+      sub: '— 잡생각 금지! 오직 정답만 찍는다!',
+      svg: `<svg viewBox="0 0 100 100" width="90" height="90"><circle cx="50" cy="50" r="44" fill="#0f172a" stroke="#00f5d4" stroke-width="3"/><text x="50" y="48" font-size="34" text-anchor="middle" dominant-baseline="middle">😎✋</text><text x="50" y="76" font-size="11" font-weight="900" fill="#00f5d4" text-anchor="middle">신유진T</text></svg>`
+    },
+    {
+      tag: '💥 이주은T의 카리스마',
+      quote: '"인사하지마라ㅡㅡ"',
+      sub: '— 인사할 시간에 문제 하나 더 맞혀라!',
+      svg: `<svg viewBox="0 0 100 100" width="90" height="90"><circle cx="50" cy="50" r="44" fill="#27120a" stroke="#f59e0b" stroke-width="3"/><text x="50" y="48" font-size="34" text-anchor="middle" dominant-baseline="middle">😑💢</text><text x="50" y="76" font-size="11" font-weight="900" fill="#fde047" text-anchor="middle">이주은T</text></svg>`
+    },
+    {
+      tag: '💖 박지원T의 애교 폭격',
+      quote: '"욘우쌤~~~~~~ >_<"',
+      sub: '— 상큼한 응원 파워로 공격력 급상승!',
+      svg: `<svg viewBox="0 0 100 100" width="90" height="90"><circle cx="50" cy="50" r="44" fill="#3b0764" stroke="#e879f9" stroke-width="3"/><text x="50" y="48" font-size="34" text-anchor="middle" dominant-baseline="middle">🥰💖</text><text x="50" y="76" font-size="11" font-weight="900" fill="#f0abfc" text-anchor="middle">박지원T</text></svg>`
+    },
+    {
+      tag: '❓ 이효빈T의 깜짝 질문',
+      quote: '"모얌????"',
+      sub: '— 방금 그 엄청난 대폭주 파워 모얌????',
+      svg: `<svg viewBox="0 0 100 100" width="90" height="90"><circle cx="50" cy="50" r="44" fill="#06283d" stroke="#38bdf8" stroke-width="3"/><text x="50" y="48" font-size="34" text-anchor="middle" dominant-baseline="middle">😲❓</text><text x="50" y="76" font-size="11" font-weight="900" fill="#bae6fd" text-anchor="middle">이효빈T</text></svg>`
+    },
+    {
+      tag: '🔨 김병하T의 한마디',
+      quote: '"토르좌??"',
+      sub: '— 천둥의 신 토르처럼 망치로 다 부숴버려!',
+      svg: `<svg viewBox="0 0 100 100" width="90" height="90"><circle cx="50" cy="50" r="44" fill="#1e293b" stroke="#ffd60a" stroke-width="3"/><text x="50" y="48" font-size="34" text-anchor="middle" dominant-baseline="middle">🔨⚡</text><text x="50" y="76" font-size="11" font-weight="900" fill="#ffd60a" text-anchor="middle">김병하T</text></svg>`
+    },
+    {
+      tag: '🐥💥 특수효과: 안마봉 박살내는 이주은T!',
+      quote: '"인사하지마라ㅡㅡ 콰직!!"',
+      sub: '— 괴력왕 이주은T가 병아리 안마봉을 두 동강 박살냈습니다!',
+      specialCut: 'JUEUN_SMASH',
+      svg: `<svg viewBox="0 0 100 100" width="90" height="90"><circle cx="50" cy="50" r="44" fill="#451a03" stroke="#ff2a5f" stroke-width="3"/><circle cx="34" cy="48" r="16" fill="#fed7aa"/><line x1="25" y1="45" x2="32" y2="45" stroke="#000" stroke-width="2.5"/><line x1="36" y1="45" x2="43" y2="45" stroke="#000" stroke-width="2.5"/><path d="M62 28 A12 12 0 0 1 78 24 L68 36 Z" fill="#fde047"/><path d="M64 42 L80 30 A12 12 0 0 1 70 50 Z" fill="#fde047"/><line x1="70" y1="50" x2="62" y2="74" stroke="#f59e0b" stroke-width="5"/><text x="80" y="24" font-size="16">💥</text></svg>`
+    },
+    {
+      tag: '🐸😱 특수효과: 개구리 극혐 경보!',
+      quote: '"으아아아악!! 개구리 저리 치워!! 소름 돋아!!"',
+      sub: '— 개구리를 극혐하는 연우T의 리얼 기겁 표정 발동!',
+      specialCut: 'FROG_HORROR',
+      svg: `<svg viewBox="0 0 100 100" width="90" height="90"><circle cx="50" cy="50" r="44" fill="#064e3b" stroke="#10b981" stroke-width="3"/><text x="34" y="54" font-size="30" text-anchor="middle">😱</text><text x="70" y="56" font-size="28" text-anchor="middle">🐸</text><text x="50" y="24" font-size="13" fill="#fde047" font-weight="900" text-anchor="middle">극혐!!</text></svg>`
+    }
+  ];
+
+  /* =========================================================
+     4. 한국사 · 세계사 + 전과목 스페셜 문제 은행 (해설/스포일러 없음)
+  ========================================================= */
+  const QUESTIONS = [
+    // ==================== [전과목 스페셜 & 센스 기초 문제 26문항] ====================
+    { cat: '스페셜', topic: '센스 퀴즈', q: '1 + 1은 무엇일까요?', opts: ['귀요미', '1', '2', '3'], ans: 0 },
+    { cat: '스페셜', topic: '기초 수학', q: '√4 (루트 4)의 값은 몇인가요?', opts: ['2', '4', '8', '16'], ans: 0 },
+    { cat: '스페셜', topic: '기초 수학', q: '√9 (루트 9)의 값은 몇인가요?', opts: ['3', '6', '9', '81'], ans: 0 },
+    { cat: '스페셜', topic: '기초 수학', q: '직각삼각형에서 빗변의 길이가 5, 밑변이 3일 때 나머지 한 변의 길이는?', opts: ['4', '2', '6', '8'], ans: 0 },
+    { cat: '스페셜', topic: '기초 수학', q: '일차방정식 2x + 4 = 10 을 만족하는 x의 값은?', opts: ['3', '2', '5', '7'], ans: 0 },
+    { cat: '스페셜', topic: '기초 수학', q: '삼각형의 세 내각의 크기의 합은 몇 도인가요?', opts: ['180도', '90도', '270도', '360도'], ans: 0 },
+    { cat: '스페셜', topic: '기초 수학', q: '원주율(π)의 근삿값으로 가장 흔히 쓰이는 소수는?', opts: ['3.14', '1.41', '2.71', '3.41'], ans: 0 },
+    { cat: '스페셜', topic: '기초 과학', q: '우리가 숨 쉴 때 꼭 필요한 기체 "산소"의 원소기호는?', opts: ['O', 'H', 'C', 'N'], ans: 0 },
+    { cat: '스페셜', topic: '기초 과학', q: '물 분자(H₂O)를 구성하는 두 가지 원소 중 "수소"의 원소기호는?', opts: ['H', 'He', 'S', 'Na'], ans: 0 },
+    { cat: '스페셜', topic: '기초 과학', q: '반짝이는 귀금속 "금(Gold)"의 원소기호는 무엇인가요?', opts: ['Au', 'Ag', 'Cu', 'Fe'], ans: 0 },
+    { cat: '스페셜', topic: '기초 과학', q: '자석에 잘 붙는 금속 "철(Iron)"의 원소기호는?', opts: ['Fe', 'Al', 'Zn', 'Pb'], ans: 0 },
+    { cat: '스페셜', topic: '기초 과학', q: '소금(염화나트륨)의 주성분인 "나트륨"의 원소기호는?', opts: ['Na', 'K', 'Ca', 'Mg'], ans: 0 },
+    { cat: '스페셜', topic: '기초 과학', q: '식물이 빛 에너지를 이용해 양분과 산소를 만드는 작용은?', opts: ['광합성', '증산 작용', '소화 작용', '삼투 현상'], ans: 0 },
+    { cat: '스페셜', topic: '기초 과학', q: '태양계 행성 중 고리가 가장 뚜렷하고 아름다운 행성은?', opts: ['토성', '수성', '금성', '화성'], ans: 0 },
+    { cat: '스페셜', topic: '국어 문학', q: '"설렁탕을 사다 놓았는데 왜 먹지를 못하니, 왜 먹지를 못하니…… 괴상하게도 오늘은! 운수가 좋더니만……"\n이 유명한 대사가 나오는 현진건의 소설 제목은?', opts: ['운수 좋은 날', '소나기', '동백꽃', '봄·봄'], ans: 0 },
+    { cat: '스페셜', topic: '국어 문학', q: '"느 집엔 이거 없지?" 하며 점순이가 "나"에게 찐 감자를 내밀며 갈등이 시작되는 김유정의 소설 제목은?', opts: ['동백꽃', '운수 좋은 날', '메밀꽃 필 무렵', '사랑손님과 어머니'], ans: 0 },
+    { cat: '스페셜', topic: '국어 문학', q: '시골 소년과 서울에서 온 윤 초시네 증손녀가 개울가에서 만나 소나기를 피하며 순수한 감정을 나누는 황순원의 소설은?', opts: ['소나기', '운수 좋은 날', '동백꽃', '아홉 켤레의 구두로 남은 사내'], ans: 0 },
+    { cat: '스페셜', topic: '국어 문학', q: '장인어른이 성례(결혼)를 시켜주지 않고 일만 시켜서 데릴사위인 "나"가 갈등하는 김유정의 해학 소설 제목은?', opts: ['봄·봄', '운수 좋은 날', '날개', '관촌수필'], ans: 0 },
+    { cat: '스페셜', topic: '기초 국어', q: '다음 중 맞춤법이 올바르게 표기된 단어는?', opts: ['며칠', '몇일', '어의없다', '금새'], ans: 0 },
+    { cat: '스페셜', topic: '기초 국어', q: '"낮말은 새가 듣고 밤말은 (  )가 듣는다"에서 괄호 안에 들어갈 동물은?', opts: ['쥐', '고양이', '강아지', '호랑이'], ans: 0 },
+    { cat: '스페셜', topic: '기초 영어', q: '영어 단어 "Apple"의 우리말 뜻으로 알맞은 것은?', opts: ['사과', '바나나', '포도', '수박'], ans: 0 },
+    { cat: '스페셜', topic: '기초 영어', q: '일주일의 요일 중 "수요일"을 뜻하는 영어 단어는?', opts: ['Wednesday', 'Tuesday', 'Thursday', 'Saturday'], ans: 0 },
+    { cat: '스페셜', topic: '상식 퀴즈', q: '우리나라의 국화(나라꽃)는 무엇인가요?', opts: ['무궁화', '진달래', '개나리', '벚꽃'], ans: 0 },
+    { cat: '스페셜', topic: '상식 퀴즈', q: '태극기 네 모서리에 있는 4괘의 이름(건·곤·감·리) 중 "하늘"을 뜻하는 괘는?', opts: ['건(☰)', '곤(☷)', '감(☵)', '리(☲)'], ans: 0 },
+    { cat: '스페셜', topic: '상식 퀴즈', q: '1년 12달 중 날수가 28일 또는 29일로 가장 짧은 달은?', opts: ['2월', '4월', '6월', '11월'], ans: 0 },
+    { cat: '스페셜', topic: '상식 퀴즈', q: '불이 났을 때나 구급차가 필요할 때 누르는 긴급 신고 전화번호는?', opts: ['119', '112', '114', '131'], ans: 0 },
+
+    // ==================== [한국사 40문항] ====================
+    { cat: '한국사', topic: '고조선', q: '우리나라 역사상 최초의 국가인 고조선을 건국한 인물은 누구인가요?', opts: ['단군왕검', '주몽', '박혁거세', '왕건'], ans: 0 },
+    { cat: '한국사', topic: '고조선', q: '고조선의 건국 이념으로 "널리 인간 세계를 이롭게 한다"는 뜻을 가진 말은?', opts: ['홍익인간', '보국안민', '제폭구민', '척화주전'], ans: 0 },
+    { cat: '한국사', topic: '고조선', q: '고조선 사회의 질서를 유지하기 위해 제정된 법으로, 현재 3개 조항만 전해지는 법은?', opts: ['8조법', '경국대전', '율령', '홍범 14조'], ans: 0 },
+    { cat: '한국사', topic: '선사 시대', q: '청동기 시대에 지배층의 권력과 경제력을 보여주는 거대한 돌무덤은?', opts: ['고인돌', '장군총', '무령왕릉', '천마총'], ans: 0 },
+    { cat: '한국사', topic: '삼국 시대', q: '고구려의 영토를 만주 벌판까지 크게 넓히고 "영락"이라는 연호를 사용한 대왕은?', opts: ['광개토대왕', '장수왕', '소수림왕', '미천왕'], ans: 0 },
+    { cat: '한국사', topic: '삼국 시대', q: '광개토대왕의 아들로 남진 정책을 추진하며 수도를 국내성에서 평양으로 옮긴 왕은?', opts: ['장수왕', '고국원왕', '영양왕', '보장왕'], ans: 0 },
+    { cat: '한국사', topic: '삼국 시대', q: '612년 고구려 을지문덕 장군이 수나라 30만 별동대를 크게 물리친 전투는?', opts: ['살수 대첩', '귀주 대첩', '한산도 대첩', '명량 해전'], ans: 0 },
+    { cat: '한국사', topic: '삼국 시대', q: '645년 고구려 안시성 성주와 백성들이 당 태종의 침략군을 물리친 전투는?', opts: ['안시성 전투', '황산벌 전투', '매소성 전투', '기벌포 해전'], ans: 0 },
+    { cat: '한국사', topic: '삼국 시대', q: '신라 진흥왕이 국가적 인재 양성을 위해 개편한 청소년 수련 단체는?', opts: ['화랑도', '태학', '국자감', '성균관'], ans: 0 },
+    { cat: '한국사', topic: '삼국 시대', q: '신라 선덕여왕 때 건립된 동양에서 가장 오래된 천문대는?', opts: ['첨성대', '불국사', '석굴암', '황룡사 9층 목탑'], ans: 0 },
+    { cat: '한국사', topic: '통일신라', q: '통일신라 말기 완도에 청해진을 설치해 해적을 소탕하고 해상 무역을 장악한 인물은?', opts: ['장보고', '원효', '의상', '최치원'], ans: 0 },
+    { cat: '한국사', topic: '발해', q: '698년 고구려 유민 대조영이 옛 고구려 땅을 계승하여 세운 나라는?', opts: ['발해', '후백제', '탐라국', '가야'], ans: 0 },
+    { cat: '한국사', topic: '발해', q: '발해가 9세기 선왕 때 전성기를 이루며 당나라로부터 불렸던 별칭은?', opts: ['해동성국', '군자지국', '동방예의지국', '황금제국'], ans: 0 },
+    { cat: '한국사', topic: '고려 건국', q: '918년 고려를 건국하고 후삼국을 통일한 초대 국왕은?', opts: ['태조 왕건', '광종', '성종', '공민왕'], ans: 0 },
+    { cat: '한국사', topic: '고려 대외관계', q: '993년 거란의 1차 침입 때 외교 담판으로 압록강 동쪽의 강동 6주를 확보한 인물은?', opts: ['서희', '강감찬', '윤관', '최무선'], ans: 0 },
+    { cat: '한국사', topic: '고려 대외관계', q: '1019년 거란의 3차 침입 때 귀주 대첩에서 거란군을 크게 물리친 고려 장군은?', opts: ['강감찬', '양만춘', '계백', '권율'], ans: 0 },
+    { cat: '한국사', topic: '고려 문화', q: '부처의 힘으로 몽골의 침입을 물리치기 위해 강화도에서 새긴 목판 대장경은?', opts: ['팔만대장경', '직지심체요절', '삼국사기', '삼국유사'], ans: 0 },
+    { cat: '한국사', topic: '고려 문화', q: '현존하는 세계 최고(最古)의 금속 활자본으로 유네스코 세계기록유산에 등재된 책은?', opts: ['직지심체요절', '삼국사기', '동의보감', '난중일기'], ans: 0 },
+    { cat: '한국사', topic: '조선 건국', q: '1392년 위화도 회군 이후 신진 사대부와 함께 조선을 건국한 인물은?', opts: ['이성계(태조)', '왕건', '이방원', '정도전'], ans: 0 },
+    { cat: '한국사', topic: '조선 세종', q: '세종대왕이 백성들이 쉽게 글을 읽고 쓸 수 있도록 창제하여 1446년 반포한 문자는?', opts: ['훈민정음', '이두', '향찰', '구결'], ans: 0 },
+    { cat: '한국사', topic: '조선 과학', q: '세종 때 장영실 등이 만든 발명품으로, 비의 양을 측정하던 세계 최초의 우량계는?', opts: ['측우기', '자격루', '앙부일구', '혼천의'], ans: 0 },
+    { cat: '한국사', topic: '조선 화폐', q: '5만 원권 지폐의 인물로, 율곡 이이의 어머니이자 뛰어난 시·서·화가였던 인물은?', opts: ['신사임당', '허난설헌', '유관순', '황진이'], ans: 0 },
+    { cat: '한국사', topic: '임진왜란', q: '1592년 임진왜란 때 거북선과 학익진 전술로 한산도 대첩과 명량 해전에서 승리한 장군은?', opts: ['이순신', '권율', '곽재우', '김시민'], ans: 0 },
+    { cat: '한국사', topic: '임진왜란', q: '임진왜란 때 권율 장군이 부녀자들과 함께 돌을 던지며 왜군을 크게 물리친 전투는?', opts: ['행주 대첩', '진주 대첩', '옥포 해전', '노량 해전'], ans: 0 },
+    { cat: '한국사', topic: '병자호란', q: '1636년 청나라의 침략(병자호란) 때 인조가 피신하여 45일간 항전했던 산성은?', opts: ['남한산성', '수원 화성', '행주산성', '북한산성'], ans: 0 },
+    { cat: '한국사', topic: '조선 후기 개혁', q: '조선 후기 공납의 폐단을 없애기 위해 토지 결수에 따라 쌀이나 돈으로 내게 한 제도는?', opts: ['대동법', '균역법', '과전법', '녹읍'], ans: 0 },
+    { cat: '한국사', topic: '조선 후기 개혁', q: '정조가 개혁 정치를 펼치기 위해 수원에 건설한 계획 도시이자 유네스코 세계문화유산은?', opts: ['수원 화성', '남한산성', '경복궁', '창덕궁'], ans: 0 },
+    { cat: '한국사', topic: '조선 실학', q: '정약용이 지방 수령이 지켜야 할 올바른 도리를 정리해 쓴 책은?', opts: ['목민심서', '열하일기', '동의보감', '징비록'], ans: 0 },
+    { cat: '한국사', topic: '근현대사', q: '흥선대원군이 서양 세력의 침략을 물리친 뒤 통상 수교 거부 의지를 알리기 위해 전국에 세운 비석은?', opts: ['척화비', '진흥왕 순수비', '광개토대왕릉비', '단양 신라 적성비'], ans: 0 },
+    { cat: '한국사', topic: '근현대사', q: '1876년 일본의 강요로 맺은 우리나라 최초의 근대적 불평등 조약은?', opts: ['강화도 조약', '을사늑약', '한일 병합 조약', '톈진 조약'], ans: 0 },
+    { cat: '한국사', topic: '근현대사', q: '1894년 전봉준을 중심으로 농민들이 "보국안민, 제폭구민"을 외치며 일으킨 운동은?', opts: ['동학 농민 운동', '갑신정변', '임오군란', '3·1 운동'], ans: 0 },
+    { cat: '한국사', topic: '근현대사', q: '1905년 일제가 대한제국의 외교권을 빼앗고 통감부를 설치하기 위해 강제로 체결한 조약은?', opts: ['을사늑약', '강화도 조약', '제물포 조약', '한성 조약'], ans: 0 },
+    { cat: '한국사', topic: '근현대사', q: '1909년 중국 하얼빈 역에서 침략의 원흉 이토 히로부미를 사살한 독립운동가는?', opts: ['안중근', '윤봉길', '이봉창', '김구'], ans: 0 },
+    { cat: '한국사', topic: '근현대사', q: '1919년 3월 1일, 온 민족이 "대한 독립 만세"를 외치며 일으킨 거족적 만세 운동은?', opts: ['3·1 운동', '6·10 만세 운동', '광주 학생 항일 운동', '물산 장려 운동'], ans: 0 },
+    { cat: '한국사', topic: '근현대사', q: '천안 아우내 장터에서 만세 시위를 주도하다 체포되어 서대문 형무소에서 순국한 여성 독립운동가는?', opts: ['유관순', '신사임당', '허난설헌', '이회영'], ans: 0 },
+    { cat: '한국사', topic: '근현대사', q: '1920년 10월 김좌진·홍범도 부대가 일본군을 대파한 독립전쟁 최대 승리는?', opts: ['청산리 대첩', '자유시 참변', '간도 참변', '미쓰야 협정'], ans: 0 },
+    { cat: '한국사', topic: '근현대사', q: '1932년 상하이 훙커우 공원에서 일본군 수뇌부에게 물통·도시락 폭탄을 던진 독립운동가는?', opts: ['윤봉길', '안중근', '이봉창', '안창호'], ans: 0 },
+    { cat: '한국사', topic: '근현대사', q: '대한민국 임시정부의 주석으로 한국광복군을 창설하고 백범일지를 남긴 독립운동가는?', opts: ['김구', '이완용', '송병준', '박제순'], ans: 0 },
+    { cat: '한국사', topic: '현대사', q: '1945년 8월 15일, 우리나라가 35년간의 일제 강점기에서 벗어나 되찾은 날은?', opts: ['광복절', '개천절', '제헌절', '한글날'], ans: 0 },
+    { cat: '한국사', topic: '현대 민주화', q: '1987년 전두환 군사 독재에 맞서 대통령 직선제를 쟁취한 민주화 운동은?', opts: ['6월 민주 항쟁', '4·19 혁명', '3·1 운동', '갑신정변'], ans: 0 },
+
+    // ==================== [세계사 40문항 - 중2 역사 과정 포함] ====================
+    { cat: '세계사', topic: '세계 4대 문명', q: '티그리스강과 유프라테스강 사이 비옥한 초승달 지대에서 발달하고 쐐기 문자를 사용한 문명은?', opts: ['메소포타미아 문명', '이집트 문명', '인더스 문명', '황허 문명'], ans: 0 },
+    { cat: '세계사', topic: '세계 4대 문명', q: '바빌로니아 왕국의 함무라비 왕이 편찬한 법전에 나타난 처벌 원칙은?', opts: ['눈에는 눈, 이에는 이 (보복주의)', '신분과 관계없는 동일한 벌금형', '노예 제도의 전면 폐지', '종교의 자유와 평등 보장'], ans: 0 },
+    { cat: '세계사', topic: '세계 4대 문명', q: '나일강의 정기적 범람으로 비옥한 농토를 일구고 피라미드와 상형 문자를 남긴 문명은?', opts: ['이집트 문명', '메소포타미아 문명', '인더스 문명', '에게 문명'], ans: 0 },
+    { cat: '세계사', topic: '세계 4대 문명', q: '모헨조다로와 하라파 등 벽돌 건물과 상하수도 시설을 갖춘 계획도시 유적을 남긴 고대 문명은?', opts: ['인더스 문명', '황허 문명', '메소포타미아 문명', '마야 문명'], ans: 0 },
+    { cat: '세계사', topic: '고대 페르시아', q: '서아시아를 최초로 통일하고 관용 정책과 "왕의 길" 도로망을 정비한 나라는?', opts: ['아케메네스 왕조 페르시아', '사산 왕조 페르시아', '아시리아', '파르티아'], ans: 0 },
+    { cat: '세계사', topic: '고대 지중해', q: '고대 그리스의 폴리스 중 직접 민주 정치가 발달했으며 페리클레스 시대에 전성기를 맞은 도시는?', opts: ['아테네', '스파르타', '로마', '카르타고'], ans: 0 },
+    { cat: '세계사', topic: '고대 지중해', q: '고대 아테네에서 독재자가 될 위험이 있는 인물을 도자기 조각에 이름을 적어 추방하던 제도는?', opts: ['도편 추방제', '호민관 제도', '과거제', '밀레트 제도'], ans: 0 },
+    { cat: '세계사', topic: '헬레니즘 세계', q: '동방 원정을 통해 그리스와 오리엔트 문화를 융합한 "헬레니즘 문화"를 탄생시킨 정복왕은?', opts: ['알렉산드로스 대왕', '카이사르', '아우구스투스', '나폴레옹'], ans: 0 },
+    { cat: '세계사', topic: '고대 로마', q: '313년 밀라노 칙령을 내려 크리스트교를 공인하고 수도를 콘스탄티노폴리스로 옮긴 로마 황제는?', opts: ['콘스탄티누스 대제', '네로 황제', '아우구스투스', '디옥클레티아누스'], ans: 0 },
+    { cat: '세계사', topic: '고대 중국', q: '춘추 전국 시대의 혼란을 극복하기 위해 인(仁)과 예(禮)의 도덕 정치를 강조한 사상은?', opts: ['유가(공자)', '법가(한비자)', '도가(노자)', '묵가(묵자)'], ans: 0 },
+    { cat: '세계사', topic: '고대 중국', q: '중국을 최초로 통일하고 화폐·문자·도량형을 통일했으며 만리장성을 쌓은 황제는?', opts: ['진시황', '한무제', '당태종', '영락제'], ans: 0 },
+    { cat: '세계사', topic: '고대 중국', q: '한나라 무제 때 장건의 서역 파견을 계기로 개척된 동서 교역로는?', opts: ['비단길(실크로드)', '바닷길', '차마고도', '호박길'], ans: 0 },
+    { cat: '세계사', topic: '수·당 제국', q: '수나라가 남북의 물자를 원활하게 운송하기 위해 황허강과 창장강을 연결해 건설한 물길은?', opts: ['대운하', '만리장성', '수원 화성', '수에즈 운하'], ans: 0 },
+    { cat: '세계사', topic: '송나라', q: '송나라 때 발명되어 세계사적 대변혁을 이끈 3대 발명품은 무엇인가요?', opts: ['나침반 · 화약 · 활판 인쇄술', '증기 기관 · 방적기 · 철도', '증기선 · 전신기 · 전화기', '측우기 · 자격루 · 거북선'], ans: 0 },
+    { cat: '세계사', topic: '원나라', q: '원나라를 방문한 뒤 「동방견문록」을 남겨 유럽인들의 동방 호기심을 자극한 상인은?', opts: ['마르코 폴로', '콜럼버스', '이븐 바투타', '마테오 리치'], ans: 0 },
+    { cat: '세계사', topic: '명·청 시대', q: '명나라 영락제 때 대규모 함대를 이끌고 동남아시아와 인도양, 아프리카 동해안까지 원정한 인물은?', opts: ['정화', '장건', '감진', '현장'], ans: 0 },
+    { cat: '세계사', topic: '명·청 시대', q: '신항로 개척 이후 아메리카의 은이 대량으로 중국에 유입되면서 세금을 은으로 납부하게 한 명·청의 제도는?', opts: ['일조편법 · 지정은제', '균전제 · 조용조', '양세법', '청묘법'], ans: 0 },
+    { cat: '세계사', topic: '일본 역사', q: '12세기 말 미나모토노 요리토모가 수립한 일본 최초의 무사 정권은?', opts: ['가마쿠라 막부', '무로마치 막부', '에도 막부', '메이지 정부'], ans: 0 },
+    { cat: '세계사', topic: '일본 에도 막부', q: '일본 에도 막부가 다이묘들을 통제하기 위해 1년씩 에도와 영지에 번갈아 머물게 한 제도는?', opts: ['산킨코타이(참근교대)', '분국법', '태합검지', '다이카 개신'], ans: 0 },
+    { cat: '세계사', topic: '인도 무굴 제국', q: '인도 무굴 제국의 전성기를 이끈 아크바르 황제가 힌두교도와 이슬람교도의 화합을 위해 시행한 정책은?', opts: ['비이슬람교도 인두세(지즈야) 폐지', '힌두교 사원 파괴 및 강제 개종', '카스트 제도 법적 강화', '영국에 벵골 징세권 양도'], ans: 0 },
+    { cat: '세계사', topic: '인도 무굴 제국', q: '무굴 제국의 샤자한 황제가 왕비를 추모하며 세운 대표적 인도·이슬람 양식 건축물은?', opts: ['타지마할', '앙코르 와트', '보로부두르', '성 소피아 대성당'], ans: 0 },
+    { cat: '세계사', topic: '이슬람 세계', q: '7세기 아라비아 반도에서 유일신 알라를 믿는 이슬람교를 창시한 예언자는?', opts: ['무함마드', '예수', '석가모니', '조로아스터'], ans: 0 },
+    { cat: '세계사', topic: '서아시아 제국', q: '오스만 제국이 세금을 내는 조건으로 각 종교 공동체의 자치를 허용한 통치 제도는?', opts: ['밀레트(Millet)', '데브시르메', '예니체리', '티마르'], ans: 0 },
+    { cat: '세계사', topic: '중세 유럽', q: '14세기 유럽 인구의 약 1/3이 사망하며 노동력 부족으로 장원제를 해체시킨 전염병은?', opts: ['흑사병(페스트)', '천연두', '콜레라', '말라리아'], ans: 0 },
+    { cat: '세계사', topic: '르네상스', q: '14세기 이탈리아에서 시작되어 고대 그리스·로마의 인간 중심 문화를 부활시키려 한 문예 부흥 운동은?', opts: ['르네상스', '종교 개혁', '계몽사상', '산업 혁명'], ans: 0 },
+    { cat: '세계사', topic: '종교 개혁', q: '1517년 교황청의 면벌부 판매를 비판하며 「95개조 반박문」을 발표한 인물은?', opts: ['마르틴 루터', '장 칼뱅', '헨리 8세', '갈릴레이'], ans: 0 },
+    { cat: '세계사', topic: '신항로 개척', q: '1492년 에스파냐의 후원을 받아 대서양을 건너 아메리카 서인도 제도에 도착한 탐험가는?', opts: ['콜럼버스', '바스쿠 다 가마', '마젤란', '마르코 폴로'], ans: 0 },
+    { cat: '세계사', topic: '신항로 개척', q: '1519~1522년 에스파냐의 후원을 받아 인류 최초로 세계 일주에 성공한 탐험가의 선단은?', opts: ['마젤란 선단', '콜럼버스 선단', '정화 함대', '바스쿠 다 가마 선단'], ans: 0 },
+    { cat: '세계사', topic: '유럽 절대 왕정', q: '"짐이 곧 국가다"라고 말하며 화려한 베르사유 궁전을 지은 프랑스 절대 왕정의 대표 국왕은?', opts: ['루이 14세', '펠리페 2세', '엘리자베스 1세', '표트르 대제'], ans: 0 },
+    { cat: '세계사', topic: '영국 시민혁명', q: '1688년 영국 명예혁명 이후 의회가 왕의 권력을 제한하기 위해 승인받은 문서는?', opts: ['권리 장전', '권리 청원', '대헌장', '인권 선언'], ans: 0 },
+    { cat: '세계사', topic: '미국 혁명', q: '영국 정부가 식민지에 과도한 세금을 매기자 아메리카 식민지 주민들이 "대표 없는 곳에 과세 없다"며 일으킨 사건은?', opts: ['보스턴 차 사건', '바스티유 감옥 습격', '러다이트 운동', '세포이 항쟁'], ans: 0 },
+    { cat: '세계사', topic: '프랑스 혁명', q: '프랑스 국민 의회가 자유·평등·국민 주권·사유 재산권 불가침을 천명하며 발표한 문서는?', opts: ['인간과 시민의 권리 선언(인권 선언)', '권리 장전', '독립 선언문', '나폴레옹 법전'], ans: 0 },
+    { cat: '세계사', topic: '산업 혁명', q: '18세기 후반 영국에서 제임스 와트가 개량하여 공장제 기계 공업 발전을 이끈 동력 장치는?', opts: ['증기 기관', '내연 기관', '원자로', '전동기'], ans: 0 },
+    { cat: '세계사', topic: '중국 근대화', q: '1840년 제1차 아편 전쟁의 결과 청나라가 영국에 홍콩을 넘겨주고 5개 항구를 개항한 조약은?', opts: ['난징 조약', '베이징 조약', '톈진 조약', '시모노세키 조약'], ans: 0 },
+    { cat: '세계사', topic: '중국 신해혁명', q: '1911년 쑨원이 주도한 중국 동맹회가 "삼민주의(민족·민권·민생)"를 내세워 청 왕조를 무너뜨린 혁명은?', opts: ['신해혁명', '문화대혁명', '국공 내전', '태평천국 운동'], ans: 0 },
+    { cat: '세계사', topic: '일본 메이지 유신', q: '1868년 일본이 에도 막부를 무너뜨리고 천황 중심의 근대 국가를 세우기 위해 단행한 개혁은?', opts: ['메이지 유신', '다이카 개신', '산킨코타이', '임신년의 난'], ans: 0 },
+    { cat: '세계사', topic: '제1차 세계 대전', q: '1914년 발칸 반도에서 오스트리아 황태자 부부가 암살되며 제1차 세계 대전의 도화선이 된 사건은?', opts: ['사라예보 사건', '파쇼다 사건', '만주 사변', '진주만 공습'], ans: 0 },
+    { cat: '세계사', topic: '러시아 혁명', q: '제1차 세계 대전 중 1917년 레닌의 주도로 세계 최초의 사회주의 정부가 세워진 나라는?', opts: ['러시아', '독일', '프랑스', '오스트리아'], ans: 0 },
+    { cat: '세계사', topic: '경제 대공황', q: '1929년 세계 경제 대공황을 극복하기 위해 미국 루스벨트 대통령이 추진한 수정 자본주의 정책은?', opts: ['뉴딜 정책', '신경제 정책', '중상주의', '자유방임주의'], ans: 0 },
+    { cat: '세계사', topic: '제2차 세계 대전', q: '1939년 9월 히틀러의 독일이 어느 나라를 침공하면서 제2차 세계 대전이 발발했나요?', opts: ['폴란드', '미국', '스위스', '스웨덴'], ans: 0 }
+  ];
+
+  /* =========================================================
+     5. 돌발 보너스 퀴즈 10종 (비공개, UI/주석 정답 노출 없음)
+  ========================================================= */
+  const BONUS_QUIZZES = [
+    {
+      type: 'subjective',
+      q: '연우T가 가장 좋아하는 선생님은? (성함을 적어주세요!)',
+      check(ans) {
+        const clean = ans.replace(/\s+/g, '');
+        return clean.includes('소영') || clean.includes('함원영');
+      }
+    },
+    {
+      type: 'choice',
+      q: '보기 중에서 가장 애기인 선생님은?',
+      opts: ['신유진', '이효빈', '지연우', '최다솜'],
+      ans: 0
+    },
+    {
+      type: 'choice',
+      q: '연우T의 학창시절 별명은?',
+      opts: ['공주', '슈렉', '불카린', '얼카병'],
+      ans: 1
+    },
+    {
+      type: 'choice',
+      q: '괴력왕 주은T가 박살낸 연우T의 아이템은?',
+      opts: ['연우T 마이크', '연우T 키보드', '병아리 안마봉', '병아리 지휘봉'],
+      ans: 2
+    },
+    {
+      type: 'choice',
+      q: '연우T는 이름을 몇 번 바꿨을까요?',
+      opts: ['1번', '2번', '3번', '4번'],
+      ans: 1
+    },
+    {
+      type: 'choice',
+      q: '연우T가 제일 좋아하는 계절은?',
+      opts: ['봄', '여름', '가을', '겨울'],
+      ans: 3
+    },
+    {
+      type: 'choice',
+      q: '연우T가 제일 무서워 하는 것은?',
+      opts: ['귀신', '벌레', '개구리', '강아지'],
+      ans: 2
+    },
+    {
+      type: 'choice',
+      q: '연우T는 랫풀다운 최대 중량은?',
+      opts: ['30kg', '35kg', '40kg', '45kg'],
+      ans: 3
+    },
+    {
+      type: 'choice',
+      q: '연우T는 자전거를 타다가 몇 번의 사고를 겪었을까요?',
+      opts: ['1번', '2번', '3번', '4번'],
+      ans: 2
+    },
+    {
+      type: 'choice',
+      q: '채령의 보름달을 똑같이 추는 선생님은?',
+      opts: ['신유진T', '전상아T', '손혜민T', '박지원T'],
+      ans: 2
+    }
+  ];
+
+  /* =========================================================
+     6. 6단계 무기 진화 (비용 대폭 상향 & 만렙 공격력 밸런스 하향)
+  ========================================================= */
+  const WEAPONS = [
+    { lv: 1, name: '나무 몽둥이', atkBonus: 0, cost: 0, color: '#d97706', shotDmg: 1, desc: '기본 목재 몽둥이 (단일 목탄 발사)' },
+    { lv: 2, name: '비파형 청동검', atkBonus: 3, cost: 240, color: '#2dd4bf', shotDmg: 1, desc: '공격력 +3 (청동 초승달 검기 발사)' },
+    { lv: 3, name: '거북선 용머리 대포', atkBonus: 5, cost: 480, color: '#38bdf8', shotDmg: 2, desc: '공격력 +5 (이중 화염 포탄 발사)' },
+    { lv: 4, name: '킬방원 피의 철퇴', atkBonus: 8, cost: 820, color: '#ff2a5f', shotDmg: 3, desc: '공격력 +8 (붉은 충격파 철퇴탄 발사)' },
+    { lv: 5, name: '연우T 분필 레이저', atkBonus: 12, cost: 1300, color: '#e879f9', shotDmg: 4, desc: '공격력 +12 (고출력 분필 광선 발사)' },
+    { lv: 6, name: '황금 역사 대검', atkBonus: 16, cost: 1950, color: '#ffd60a', shotDmg: 5, desc: '최종 무기! 공격력 +16 (3갈래 황금 대검기)' }
+  ];
+
+  const DISASTERS = [
+    { id: 'QUAKE', sound: 'ROCKFALL', banner: '🪨 대자연 잡도리! [대지진 낙석] 시야 방해 + 조종 감속!', dur: 12.0 },
+    { id: 'RAIN', sound: 'WAVE', banner: '🌊 대자연 잡도리! [폭풍 해일] 시야 방해 + 조종 감속!', dur: 12.0 },
+    { id: 'HAIL', sound: 'LIGHTNING', banner: '⚡ 대자연 잡도리! [뇌우 우박] 시야 방해 + 조종 감속!', dur: 12.0 },
+    { id: 'BLIZZARD', sound: 'WAVE', banner: '❄️ 대자연 잡도리! [블리자드 한파] 시야 방해 + 조종 감속!', dur: 12.0 },
+    { id: 'VOLCANO', sound: 'ROCKFALL', banner: '🌋 대자연 잡도리! [화산 분출] 시야 방해 + 조종 감속!', dur: 12.0 }
+  ];
+
+  const BOSSES = {
+    10: { name: '10 스테이지 보스: 이완용', hp: 65, atk: 36, gimmick: 'WHISPER', label: '🐍 매국노의 속삭임' },
+    20: { name: '20 스테이지 보스: 이토 히로부미', hp: 100, atk: 40, gimmick: 'TIMER9', label: '⏱️ 9초 침략 압박' },
+    30: { name: '30 스테이지 보스: 진시황', hp: 135, atk: 42, gimmick: 'WHISPER', label: '🐉 분서갱유 교란' },
+    40: { name: '40 스테이지 보스: 폭군 네로', hp: 170, atk: 44, gimmick: 'MIRROR', label: '🪞 광기의 거울 반전' },
+    50: { name: '50 스테이지 보스: 칭기즈 칸', hp: 210, atk: 46, gimmick: 'TIMER9', label: '🏹 9초 초원 기습' },
+    60: { name: '60 스테이지 보스: 로베스피에르', hp: 250, atk: 48, gimmick: 'MIRROR', label: '🪞 단두대 거울 반전' },
+    70: { name: '70 스테이지 보스: 레오폴드 2세', hp: 295, atk: 50, gimmick: 'WHISPER', label: '💰 탐욕의 속삭임' },
+    80: { name: '80 스테이지 보스: 스탈린', hp: 345, atk: 52, gimmick: 'MIRROR_TIMER', label: '🪞 강철 미러링 + 8초' },
+    90: { name: '90 스테이지 보스: 도조 히데키', hp: 400, atk: 54, gimmick: 'BLITZ5', label: '💣 5초 전격 폭탄' },
+    100: { name: '100 스테이지 보스: 중2병 암흑 대마왕', hp: 480, atk: 56, gimmick: 'CHUUNI', label: '🔦🪞 어둠의 거울 봉인', isChuuni: true },
+    101: { name: '101 히든 보스: 시공간 대폭주 절대자', hp: 580, atk: 60, gimmick: 'BLITZ5', label: '👿 최종 심판 5초' }
+  };
+
+  const HEROES = [
+    { id: 'kilbangwon', name: '킬방원 (태종 이방원)', desc: '선죽교의 철퇴 강타! 적에게 초강력 치명타 피해!', mult: 4.5, heal: 0 },
+    { id: 'yisunsin', name: '충무공 이순신', desc: '거북선 돌격 & 학익진 포격! 적 타격 + HP 45 회복 + 실드!', mult: 4.0, heal: 45 },
+    { id: 'jicheongcheon', name: '백산 지청천 장군', desc: '쌍성보 대첩 연환격! 적 타격 + 군자금 90G 획득!', mult: 4.0, heal: 20 },
+    { id: 'yugwansun', name: '유관순 열사', desc: '대한독립 만세 파동! 적 타격 + 영구 공격력 +2!', mult: 3.8, heal: 25 },
+    { id: 'sejong', name: '세종대왕', desc: '훈민정음의 성광! 적 타격 + HP 60 회복!', mult: 3.8, heal: 60 },
+    { id: 'napoleon', name: '나폴레옹 보나파르트', desc: '황제의 대포병대 집중 포격! 막대한 범위 피해!', mult: 4.3, heal: 0 }
+  ];
+
+  const BADGES_META = [
+    { id: 'first_kill', icon: '⚔️', name: '첫 대폭주', desc: '1 스테이지 수문장 처치' },
+    { id: 'forge_1', icon: '⚒️', name: '대장장이', desc: '첫 무기 진화 성공' },
+    { id: 'blessing', icon: '👼', name: '지연우의 축복', desc: '천사 강림 축복 경험' },
+    { id: 'hero_call', icon: '🦸', name: '영웅 소환사', desc: '히든 영웅 소환' },
+    { id: 'combo_5', icon: '🔥', name: '불꽃 콤보', desc: '5연속 정답 달성' },
+    { id: 'combo_10', icon: '⚡', name: '무결점 역사의 신', desc: '10연속 정답 달성' },
+    { id: 'gamble_win', icon: '🎲', name: '승부사', desc: '가위바위보 도박 승리' },
+    { id: 'bonus_clear', icon: '🌟', name: '황금 벨 돌파', desc: '돌발 보너스 문제 정답' },
+    { id: 'disaster_survive', icon: '🌋', name: '재난 생존자', desc: '잡도리 대자연 재난 생존' },
+    { id: 'floor_50', icon: '🏹', name: '중턱 정복자', desc: '50 스테이지 칭기즈 칸 격파' },
+    { id: 'floor_100', icon: '🦹‍♂️', name: '중2병 퇴치자', desc: '100 스테이지 암흑 대마왕 격파' },
+    { id: 'floor_101', icon: '👑', name: '시공간 절대자', desc: '101 히든 보스 클리어' }
+  ];
+
+  /* =========================================================
+     7. 게임 상태 & 비복원 셔플 덱
+  ========================================================= */
+  const state = {
+    nickname: '',
+    floor: 1,
+    score: 0,
+    playerHp: 100,
+    maxHp: 100,
+    atk: 10,
+    weaponLv: 1,
+    gold: 60,
+    heroTickets: 0,
+    blessingUsed: false,
+    shield: false,
+    combo: 0,
+    maxCombo: 0,
+    wrongStreak: 0,
+
+    // 대폭주 피버(RAMPAGE FEVER) 오버드라이브 상태
+    rampageGauge: 0,
+    rampageTimer: 0,
+
+    enemyName: '',
+    enemyHp: 22,
+    enemyMaxHp: 22,
+    enemyAtk: 24,
+    isBoss: false,
+    isChuuni: false,
+    bossGimmick: null,
+
+    rouletteMod: 'NONE',
+
+    // 5대 대자연 잡도리 타임 상태
+    disaster: null,
+    disasterTimer: 0,
+    pendingDisasterAfterNote: false,
+    rumbleTick: 0,
+    hailstones: [],
+    rainDrops: [],
+    snowFlakes: [],
+    lavaVents: [],
+    lightningFlash: 0,
+
+    // 보스 레이저 빔 상태
+    laserState: 'IDLE',
+    laserTimer: 0,
+    laserCooldown: 5.5,
+    laserXRatio: 0.5,
+    laserHitChecked: false,
+
+    // 정신없는 돌발 대혼란 장애물 이벤트 상태
+    suddenTimer: 4.5,
+    suddenGiants: [],
+    chaosRushTimer: 0,
+
+    running: false,
+    paused: false,
+    playerX: 0.5,
+    targetX: 0.5,
+    holdDir: 0,
+    dashTimer: 0,
+    dashCooldown: 0,
+    stunTimer: 0,
+    orbs: 0,
+    projectiles: [],
+    pickups: [],
+    bullets: [],
+    particles: [],
+    dmgPopups: [],
+    warpLines: [],
+    slashAnim: 0,
+    bombWaveAnim: 0,
+    hitFlash: 0,
+    critFlash: 0,
+
+    khDeck: [],
+    whDeck: [],
+    spDeck: [],
+    deckCycleIdx: 0,
+    bonusDeck: [],
+    quoteDeck: [],
+    wrongLogs: [],
+    currentQuiz: null,
+    quizTimerId: null,
+    quizTimeLeft: 12,
+    mashCount: 0,
+    mashTimerId: null,
+    quoteLockTimerId: null,
+    pendingEnemyDefeatedAfterQuote: false,
+    pendingSpecialCutAfterQuote: null,
+    cutsceneRaf: null,
+    cutsceneAfterCallback: null,
+    unlockedBadges: JSON.parse(safeStore.get('hr100_badges') || '[]')
+  };
+
+  function refillAllDecks() {
+    state.khDeck = QUESTIONS.filter(q => q.cat === '한국사').sort(() => Math.random() - 0.5);
+    state.whDeck = QUESTIONS.filter(q => q.cat === '세계사').sort(() => Math.random() - 0.5);
+    state.spDeck = QUESTIONS.filter(q => q.cat === '스페셜').sort(() => Math.random() - 0.5);
+  }
+
+  function nextQuestion() {
+    if (state.khDeck.length === 0) state.khDeck = QUESTIONS.filter(q => q.cat === '한국사').sort(() => Math.random() - 0.5);
+    if (state.whDeck.length === 0) state.whDeck = QUESTIONS.filter(q => q.cat === '세계사').sort(() => Math.random() - 0.5);
+    if (state.spDeck.length === 0) state.spDeck = QUESTIONS.filter(q => q.cat === '스페셜').sort(() => Math.random() - 0.5);
+
+    const pattern = ['KH', 'SP', 'WH', 'KH', 'WH'];
+    const slot = pattern[state.deckCycleIdx % pattern.length];
+    state.deckCycleIdx += 1;
+
+    if (slot === 'SP') return state.spDeck.pop();
+    if (slot === 'KH') return state.khDeck.pop();
+    return state.whDeck.pop();
+  }
+
+  function nextBonusQuiz() {
+    if (state.bonusDeck.length === 0) {
+      state.bonusDeck = BONUS_QUIZZES.map((_, i) => i).sort(() => Math.random() - 0.5);
+    }
+    return BONUS_QUIZZES[state.bonusDeck.pop()];
+  }
+
+  function nextQuoteCard() {
+    if (state.quoteDeck.length === 0) {
+      state.quoteDeck = QUOTE_CARDS.map((_, i) => i).sort(() => Math.random() - 0.5);
+    }
+    return QUOTE_CARDS[state.quoteDeck.pop()];
+  }
+
+  /* =========================================================
+     8. UI 유틸리티 & 모달 제어
+  ========================================================= */
+  const $ = id => document.getElementById(id);
+
+  function showToast(msg) {
+    const t = $('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(t._timer);
+    t._timer = setTimeout(() => t.classList.remove('show'), 1900);
+  }
+
+  function unlockBadge(id) {
+    if (!state.unlockedBadges.includes(id)) {
+      state.unlockedBadges.push(id);
+      safeStore.set('hr100_badges', JSON.stringify(state.unlockedBadges));
+      const meta = BADGES_META.find(b => b.id === id);
+      if (meta) showToast(`🎖️ 업적 달성: ${meta.name}!`);
+    }
+  }
+
+  function switchScreen(screenId) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    $(screenId).classList.add('active');
+  }
+
+  function openModal(id) {
+    state.paused = true;
+    state.holdDir = 0;
+    $(id).classList.add('open');
+  }
+
+  function closeModal(id, resumeBattle = true) {
+    $(id).classList.remove('open');
+    if (resumeBattle && state.running) {
+      state.paused = false;
+      lastFrameTime = performance.now();
+    }
+  }
+
+  function closeAllModals() {
+    document.querySelectorAll('.overlay').forEach(el => el.classList.remove('open'));
+  }
+
+  function addRampageGauge(amount) {
+    if (state.rampageTimer > 0) return;
+    state.rampageGauge = Math.min(100, state.rampageGauge + amount);
+    if (state.rampageGauge >= 100) {
+      state.rampageGauge = 0;
+      state.rampageTimer = 5.5;
+      SFX.rampageStart();
+      $('rampageBanner').classList.add('show');
+      showToast('⚡ RAMPAGE FEVER! 5.5초간 무적 황금 돌진!!');
+    }
+    updateHUD();
+  }
+
+  function updateHUD() {
+    const wpn = WEAPONS[state.weaponLv - 1];
+    $('hudFloor').textContent = state.floor === 101 ? '👑 101 히든' : `STAGE ${state.floor} / 100`;
+    $('hudEnemyName').textContent = state.enemyName;
+    $('hudScore').textContent = `${state.score.toLocaleString()}점`;
+
+    $('hudPlayerHpText').textContent = `${Math.max(0, state.playerHp)} / ${state.maxHp}`;
+    $('hudPlayerHpBar').style.width = `${Math.max(0, (state.playerHp / state.maxHp) * 100)}%`;
+
+    $('hudEnemyHpText').textContent = `${Math.max(0, state.enemyHp)} / ${state.enemyMaxHp}`;
+    $('hudEnemyHpBar').style.width = `${Math.max(0, (state.enemyHp / state.enemyMaxHp) * 100)}%`;
+
+    const rPct = state.rampageTimer > 0
+      ? Math.round((state.rampageTimer / 5.5) * 100)
+      : Math.round(state.rampageGauge);
+    $('hudRampageBar').style.width = `${rPct}%`;
+    $('hudRampageText').textContent = state.rampageTimer > 0 ? 'MAX!' : `${rPct}%`;
+
+    $('hudAtk').textContent = `${state.atk} (Lv.${wpn.lv})`;
+    $('hudGold').textContent = `${state.gold}G`;
+    $('hudCombo').textContent = state.combo;
+    $('hudHeroCount').textContent = state.heroTickets;
+    $('btnUseBlessing').disabled = state.blessingUsed;
+
+    $('app').classList.toggle('rampage-active', state.rampageTimer > 0 || state.combo >= 3);
+
+    const reqOrbs = state.rouletteMod === 'ORB1' ? 1 : 3;
+    const dots = $('hudOrbs').querySelectorAll('.orb-dot');
+    dots.forEach((d, idx) => {
+      d.style.display = idx < reqOrbs ? 'inline-block' : 'none';
+      d.classList.toggle('filled', idx < state.orbs);
+    });
+  }
+
+  /* =========================================================
+     9. 스테이지 세팅 & 특별 이벤트 '지연우의 축복' (2% 확률 천사 강림)
+  ========================================================= */
+  function checkAndTriggerJiyeonwooBlessing(onResume = null) {
+    if (state.paused) return false;
+    if (Math.random() < 0.02) {
+      state.playerHp = state.maxHp;
+      state.shield = true;
+      clearDisaster();
+      unlockBadge('blessing');
+      updateHUD();
+      playCutscene(
+        'BLESSING',
+        '👼✨ 지연우의 축복 ✨👼',
+        '하늘에서 황금빛 천사가 강림했습니다! HP 100% 완전 회복 + 방어 실드 + 재난 정화!',
+        onResume
+      );
+      return true;
+    }
+    return false;
+  }
+
+  function spawnInitialWaveImmediately() {
+    const W = canvas.width || 360;
+    const enemyY = 42;
+    const floorSpeedScale = 1 + (state.floor - 1) * 0.022;
+    const spd = (180 + state.floor * 3.1 + (state.isBoss ? 40 : 0)) * floorSpeedScale * 0.92;
+
+    // 시작 즉시 0.1초 만에 화면 상단에 장애물과 파란 지식 오브(전기)가 바로 보이도록 즉시 배치
+    const lanes = [0.22, 0.50, 0.78].sort(() => Math.random() - 0.5);
+    state.projectiles.push({
+      x: lanes[0] * W,
+      y: enemyY + 26,
+      vx: 0,
+      vy: spd,
+      r: state.isBoss ? 12 : 10,
+      rot: 0,
+      type: state.isChuuni ? 'dark' : 'fire'
+    });
+    if (state.floor >= 5) {
+      state.projectiles.push({
+        x: lanes[1] * W,
+        y: enemyY + 12,
+        vx: 0,
+        vy: spd,
+        r: 10,
+        rot: 0,
+        type: 'saw'
+      });
+    }
+    state.pickups.push({
+      x: lanes[2] * W,
+      y: enemyY + 24,
+      vy: 175 + state.floor * 1.1,
+      kind: 'orb'
+    });
+  }
+
+  function setupFloor(floorNum) {
+    state.floor = floorNum;
+    state.orbs = 0;
+    state.projectiles = [];
+    state.pickups = [];
+    state.bullets = [];
+    state.dmgPopups = [];
+
+    // 타이머 즉시 발동 설정 (START 직후 0.5초 이내 적·보스·장애물·오브 즉시 출현 보장)
+    spawnTimer = 0.25;
+    orbBonusSpawnTimer = 0.35;
+    shootTimer = 0.15;
+
+    state.laserState = 'IDLE';
+    state.laserTimer = 0;
+    state.laserCooldown = 3.2 + Math.random() * 1.4;
+    state.laserHitChecked = false;
+
+    state.suddenGiants = [];
+    state.chaosRushTimer = 0;
+    state.suddenTimer = Math.max(2.6, 5.5 - floorNum * 0.045);
+    $('suddenBanner').classList.remove('show');
+
+    if (BOSSES[floorNum]) {
+      const b = BOSSES[floorNum];
+      state.isBoss = true;
+      state.isChuuni = !!b.isChuuni;
+      state.enemyName = b.name;
+      state.enemyMaxHp = b.hp;
+      state.enemyHp = b.hp;
+      state.enemyAtk = b.atk;
+      state.bossGimmick = b.gimmick;
+    } else {
+      state.isBoss = false;
+      state.isChuuni = false;
+      state.bossGimmick = null;
+      const titles = ['역사 왜곡 병사', '망각의 파수꾼', '혼돈의 기사', '암흑 기록관', '봉인의 수문장'];
+      state.enemyName = `${floorNum} 스테이지 ${titles[floorNum % titles.length]}`;
+      state.enemyMaxHp = Math.round(22 + floorNum * 1.65);
+      state.enemyHp = state.enemyMaxHp;
+      state.enemyAtk = Math.min(48, 22 + Math.floor(floorNum / 4));
+    }
+
+    if (state.rouletteMod === 'SHIELD') {
+      state.shield = true;
+      showToast('🛡️ 수호 방패가 활성화되었습니다!');
+    }
+
+    spawnInitialWaveImmediately();
+    updateHUD();
+
+    if (floorNum % 10 === 0 && floorNum <= 100) {
+      openShop(true);
+    } else if (floorNum > 1) {
+      checkAndTriggerJiyeonwooBlessing();
+    }
+  }
+
+  function triggerJabdoriDisaster() {
+    const picked = DISASTERS[Math.floor(Math.random() * DISASTERS.length)];
+    state.disaster = picked.id;
+    state.disasterTimer = picked.dur;
+    state.rumbleTick = 0;
+    state.hailstones = [];
+    state.rainDrops = [];
+    state.snowFlakes = [];
+    state.lavaVents = [];
+
+    const banner = $('disasterBanner');
+    banner.textContent = picked.banner;
+    banner.classList.add('show');
+
+    const appEl = document.getElementById('app');
+    appEl.classList.add('app-shake');
+
+    if (picked.id === 'VOLCANO') {
+      state.lavaVents = [
+        { xRatio: 0.22, phase: 0 },
+        { xRatio: 0.50, phase: 1.4 },
+        { xRatio: 0.78, phase: 2.8 }
+      ];
+    }
+
+    SFX.disasterAlarm(picked.sound);
+    showToast(`⚠️ ${picked.banner}`);
+  }
+
+  function clearDisaster() {
+    if (state.disaster) {
+      unlockBadge('disaster_survive');
+    }
+    state.disaster = null;
+    state.disasterTimer = 0;
+    state.hailstones = [];
+    state.rainDrops = [];
+    state.snowFlakes = [];
+    state.lavaVents = [];
+    document.getElementById('app').classList.remove('app-shake');
+    $('disasterBanner').classList.remove('show');
+  }
+
+  /* =========================================================
+     10. 60fps 하이퍼 스피드 시공간 캔버스 배틀 엔진 (안전 try-catch 보호)
+  ========================================================= */
+  const canvas = $('battleCanvas');
+  const ctx = canvas.getContext('2d');
+  let lastFrameTime = 0;
+  let spawnTimer = 0;
+  let orbBonusSpawnTimer = 0;
+  let shootTimer = 0;
+  let bulletHitQueuedDefeat = false;
+
+  function initWarpLines() {
+    state.warpLines = [];
+    for (let i = 0; i < 28; i++) {
+      state.warpLines.push({
+        x: Math.random(),
+        y: Math.random(),
+        len: 18 + Math.random() * 42,
+        spd: 1.2 + Math.random() * 1.8,
+        hue: Math.random() < 0.5 ? '#00f5d4' : '#a855f7'
+      });
+    }
+  }
+
+  function resizeBattleCanvas() {
+    const box = $('arenaBox');
+    if (!box) return;
+    const rect = box.getBoundingClientRect();
+    const w = Math.floor(rect.width) || Math.min(window.innerWidth - 16, 464);
+    const h = Math.floor(rect.height) || Math.max(240, Math.floor(window.innerHeight * 0.48));
+    canvas.width = w;
+    canvas.height = h;
+  }
+
+  function spawnParticles(x, y, color, count = 12) {
+    for (let i = 0; i < count; i++) {
+      const ang = Math.random() * Math.PI * 2;
+      const spd = 40 + Math.random() * 140;
+      state.particles.push({
+        x, y,
+        vx: Math.cos(ang) * spd,
+        vy: Math.sin(ang) * spd,
+        life: 0.45 + Math.random() * 0.25,
+        color,
+        size: 2.5 + Math.random() * 3
+      });
+    }
+  }
+
+  function spawnDmgPopup(x, y, dmg, color = '#ffd60a') {
+    state.dmgPopups.push({
+      x: x + (Math.random() - 0.5) * 26,
+      y,
+      text: `-${dmg}`,
+      color,
+      life: 0.65
+    });
+  }
+
+  function triggerChaosSuddenEvent(W, H, speedScale) {
+    const dirs = ['TOP', 'LEFT', 'RIGHT', 'DIAG_L', 'DIAG_R'];
+    let giantCount = 1;
+    if (state.floor >= 60) giantCount = Math.random() < 0.65 ? 3 : 2;
+    else if (state.floor >= 25) giantCount = Math.random() < 0.65 ? 2 : 1;
+    else if (state.floor >= 10) giantCount = Math.random() < 0.35 ? 2 : 1;
+
+    const kinds = ['meteor', 'saw', 'fireball', 'chick_bomb'];
+
+    for (let i = 0; i < giantCount; i++) {
+      const dir = dirs[Math.floor(Math.random() * dirs.length)];
+      const kind = kinds[Math.floor(Math.random() * kinds.length)];
+      const r = 27;
+      let x = W * 0.5, y = -40, vx = 0, vy = 240 * speedScale;
+
+      if (dir === 'TOP') {
+        x = W * (0.16 + Math.random() * 0.68);
+        y = -40 - i * 48;
+        vx = (Math.random() - 0.5) * 130;
+        vy = (230 + state.floor * 2.1) * speedScale;
+      } else if (dir === 'LEFT') {
+        x = -40;
+        y = H * (0.34 + Math.random() * 0.44);
+        vx = (215 + state.floor * 1.8) * speedScale;
+        vy = (50 + Math.random() * 55) * speedScale;
+      } else if (dir === 'RIGHT') {
+        x = W + 40;
+        y = H * (0.34 + Math.random() * 0.44);
+        vx = -(215 + state.floor * 1.8) * speedScale;
+        vy = (50 + Math.random() * 55) * speedScale;
+      } else if (dir === 'DIAG_L') {
+        x = 8;
+        y = -30;
+        vx = (145 + state.floor * 1.3) * speedScale;
+        vy = (225 + state.floor * 1.8) * speedScale;
+      } else {
+        x = W - 8;
+        y = -30;
+        vx = -(145 + state.floor * 1.3) * speedScale;
+        vy = (225 + state.floor * 1.8) * speedScale;
+      }
+
+      state.suddenGiants.push({ x, y, vx, vy, r, rot: 0, kind });
+    }
+
+    state.chaosRushTimer = 2.8;
+    const sb = $('suddenBanner');
+    sb.textContent = giantCount > 1
+      ? `🚨 초돌발 경보! 거대 장애물 ${giantCount}중 대혼란 러시!!`
+      : '🚨 돌발 경보! 거대 장애물 + 집중 탄막 습격!!';
+    sb.classList.add('show');
+    SFX.suddenAlert();
+    triggerDualVibration([130, 40, 170], false);
+  }
+
+  function gameLoop(now) {
+    if (!state.running) return;
+    requestAnimationFrame(gameLoop);
+
+    try {
+      const dt = Math.min(0.05, Math.max(0.001, (now - lastFrameTime) / 1000));
+      lastFrameTime = now;
+
+      if (state.paused) return;
+
+      if (!canvas.width || !canvas.height) {
+        resizeBattleCanvas();
+      }
+
+      const W = canvas.width || 360;
+      const H = canvas.height || 300;
+      const playerY = H - 36;
+      const enemyY = 42;
+      const ex = W / 2 + Math.sin(now * 0.0022) * (W * 0.24);
+
+      // 대폭주 피버 타이머 처리
+      if (state.rampageTimer > 0) {
+        state.rampageTimer = Math.max(0, state.rampageTimer - dt);
+        if (state.rampageTimer <= 0) {
+          $('rampageBanner').classList.remove('show');
+          showToast('⚡ 대폭주 피버 종료!');
+        }
+        updateHUD();
+      }
+
+      const rampageSpeedMult = state.rampageTimer > 0 ? 1.65 : 1.0;
+      const floorSpeedScale = (1 + (state.floor - 1) * 0.022) * rampageSpeedMult;
+
+      if (state.dashTimer > 0) state.dashTimer = Math.max(0, state.dashTimer - dt);
+      if (state.dashCooldown > 0) state.dashCooldown = Math.max(0, state.dashCooldown - dt);
+      if (state.stunTimer > 0) state.stunTimer = Math.max(0, state.stunTimer - dt);
+      if (state.slashAnim > 0) state.slashAnim = Math.max(0, state.slashAnim - dt * 2.5);
+      if (state.bombWaveAnim > 0) state.bombWaveAnim = Math.max(0, state.bombWaveAnim - dt * 1.8);
+      if (state.hitFlash > 0) state.hitFlash = Math.max(0, state.hitFlash - dt * 3);
+      if (state.critFlash > 0) state.critFlash = Math.max(0, state.critFlash - dt * 4);
+      if (state.lightningFlash > 0) state.lightningFlash = Math.max(0, state.lightningFlash - dt * 2.5);
+
+      if (state.disaster) {
+        state.disasterTimer -= dt;
+        state.rumbleTick += dt;
+        if (state.rumbleTick >= 2.2) {
+          state.rumbleTick = 0;
+          triggerDualVibration([140, 50, 160], true);
+        }
+        if (state.disasterTimer <= 0) {
+          clearDisaster();
+          showToast('✅ 대자연 잡도리 타임 종료!');
+        }
+      }
+
+      const disasterSlow = state.disaster ? 0.52 : 1.0;
+      if (state.holdDir !== 0 && state.stunTimer <= 0) {
+        state.targetX = Math.max(0.08, Math.min(0.92, state.targetX + state.holdDir * dt * 1.5 * disasterSlow));
+      }
+
+      if (state.disaster === 'QUAKE' && state.stunTimer <= 0) {
+        state.targetX = Math.max(0.08, Math.min(0.92, state.targetX + (Math.random() - 0.5) * 0.025));
+      }
+
+      if (state.stunTimer <= 0) {
+        let interpSpeed = state.dashTimer > 0 ? 22 : 14;
+        if (state.disaster) interpSpeed = 4.6;
+        state.playerX += (state.targetX - state.playerX) * Math.min(1, dt * interpSpeed);
+      }
+
+      const px = state.playerX * W;
+
+      // 무기 진화 단계별 전방 공격 발사 (실제 적/보스 HP 타격)
+      shootTimer -= dt;
+      if (shootTimer <= 0 && state.stunTimer <= 0) {
+        const lv = state.weaponLv;
+        const wpn = WEAPONS[lv - 1];
+        const baseShoot = lv >= 5 ? 0.54 : (lv >= 3 ? 0.60 : 0.66);
+        shootTimer = state.rampageTimer > 0 ? baseShoot * 0.65 : baseShoot;
+
+        if (lv === 1) {
+          state.bullets.push({ x: px, y: playerY - 18, vx: 0, vy: -360, lv: 1, dmg: wpn.shotDmg });
+        } else if (lv === 2) {
+          state.bullets.push({ x: px, y: playerY - 20, vx: 0, vy: -400, lv: 2, dmg: wpn.shotDmg });
+        } else if (lv === 3) {
+          state.bullets.push({ x: px - 10, y: playerY - 18, vx: 0, vy: -420, lv: 3, dmg: 1 });
+          state.bullets.push({ x: px + 10, y: playerY - 18, vx: 0, vy: -420, lv: 3, dmg: 1 });
+        } else if (lv === 4) {
+          state.bullets.push({ x: px, y: playerY - 20, vx: 0, vy: -450, lv: 4, dmg: wpn.shotDmg });
+        } else if (lv === 5) {
+          state.bullets.push({ x: px, y: playerY - 22, vx: 0, vy: -520, lv: 5, dmg: wpn.shotDmg });
+        } else {
+          state.bullets.push({ x: px, y: playerY - 22, vx: 0, vy: -480, lv: 6, dmg: 2 });
+          state.bullets.push({ x: px - 12, y: playerY - 18, vx: -55, vy: -460, lv: 6, dmg: 1 });
+          state.bullets.push({ x: px + 12, y: playerY - 18, vx: 55, vy: -460, lv: 6, dmg: 1 });
+        }
+      }
+
+      // 보스 레이저 빔 패턴 (진동 효과 + 피격 시 50 데미지)
+      if (state.isBoss) {
+        if (state.laserState === 'IDLE') {
+          state.laserCooldown -= dt;
+          if (state.laserCooldown <= 0) {
+            state.laserState = 'WARN';
+            state.laserTimer = 1.1;
+            state.laserXRatio = Math.max(0.14, Math.min(0.86, state.playerX + (Math.random() - 0.5) * 0.14));
+            state.laserHitChecked = false;
+            SFX.laserCharge();
+            showToast('⚠️ 보스 레이저 빔 조준! 피하세요!');
+          }
+        } else if (state.laserState === 'WARN') {
+          state.laserTimer -= dt;
+          if (state.laserTimer <= 0) {
+            state.laserState = 'FIRE';
+            state.laserTimer = 0.65;
+            SFX.laserFire();
+          }
+        } else if (state.laserState === 'FIRE') {
+          state.laserTimer -= dt;
+          const beamX = state.laserXRatio * W;
+          if (!state.laserHitChecked && Math.abs(px - beamX) < 26) {
+            state.laserHitChecked = true;
+            if (state.dashTimer > 0 || state.rampageTimer > 0) {
+              showToast('⚡ 무적 대폭주로 레이저 빔 돌파!');
+            } else if (state.shield) {
+              state.shield = false;
+              SFX.dash();
+              spawnParticles(px, playerY, '#00f5d4', 18);
+              showToast('🛡️ 수호 방패가 레이저 빔을 막았습니다!');
+            } else {
+              state.playerHp = Math.max(0, state.playerHp - 50);
+              state.stunTimer = 1.1;
+              state.hitFlash = 1.0;
+              SFX.hit();
+              spawnParticles(px, playerY, '#ff2a5f', 24);
+              showToast('🔦 보스 레이저 빔 직격! -50 HP!!');
+              updateHUD();
+              if (state.playerHp <= 0) {
+                endGame(false);
+                return;
+              }
+            }
+          }
+          if (state.laserTimer <= 0) {
+            state.laserState = 'IDLE';
+            state.laserCooldown = Math.max(4.2, 7.2 - state.floor * 0.02);
+          }
+        }
+      }
+
+      // 단계가 올라갈수록 돌발 장애물 이벤트가 더 자주 등장
+      if (state.chaosRushTimer > 0) {
+        state.chaosRushTimer = Math.max(0, state.chaosRushTimer - dt);
+      }
+
+      state.suddenTimer -= dt;
+      if (state.suddenTimer <= 0) {
+        state.suddenTimer = Math.max(2.5, 6.4 - state.floor * 0.045);
+        triggerChaosSuddenEvent(W, H, floorSpeedScale);
+      }
+
+      // 거대 돌발 장애물 물리 & 충돌
+      for (let gi = state.suddenGiants.length - 1; gi >= 0; gi--) {
+        const g = state.suddenGiants[gi];
+        g.x += g.vx * dt;
+        g.y += g.vy * dt;
+        g.rot += dt * 5.5;
+
+        if (Math.hypot(g.x - px, g.y - playerY) < g.r + 13) {
+          state.suddenGiants.splice(gi, 1);
+          if (state.rampageTimer > 0) {
+            state.score += 300;
+            state.gold += 25;
+            state.critFlash = 0.6;
+            SFX.bombExplosion();
+            spawnParticles(px, playerY, '#ffd60a', 26);
+            showToast('💥 대폭주 돌진으로 거대 장애물 분쇄!! (+25G)');
+            updateHUD();
+          } else if (state.dashTimer > 0) {
+            showToast('⚡ 회피 대시로 거대 장애물 돌파!');
+          } else if (state.shield) {
+            state.shield = false;
+            SFX.dash();
+            spawnParticles(px, playerY, '#00f5d4', 20);
+            showToast('🛡️ 방어 실드가 거대 장애물을 막았습니다!');
+          } else {
+            const gDmg = 34;
+            state.playerHp = Math.max(0, state.playerHp - gDmg);
+            state.stunTimer = 1.1;
+            state.hitFlash = 1.0;
+            SFX.hit();
+            spawnParticles(px, playerY, '#f59e0b', 22);
+            showToast(`☄️ 돌발 거대 장애물 충돌! -${gDmg} HP!`);
+            updateHUD();
+            if (state.playerHp <= 0) {
+              endGame(false);
+              return;
+            }
+          }
+          continue;
+        }
+
+        if (g.x < -80 || g.x > W + 80 || g.y > H + 80) {
+          state.suddenGiants.splice(gi, 1);
+        }
+      }
+
+      if (state.suddenGiants.length === 0 && state.chaosRushTimer <= 0) {
+        $('suddenBanner').classList.remove('show');
+      }
+
+      // 단계 상승에 따라 떨어지는 장애물 개수와 속도 모두 대폭 증가
+      spawnTimer -= dt;
+      const baseInterval = Math.max(0.18, (0.58 - state.floor * 0.0046) - (state.isBoss ? 0.07 : 0));
+      const spawnInterval = state.chaosRushTimer > 0 ? baseInterval * 0.52 : baseInterval;
+
+      if (spawnTimer <= 0) {
+        spawnTimer = spawnInterval;
+
+        let waveCount = 1;
+        if (state.floor >= 75) waveCount = Math.random() < 0.65 ? 4 : 3;
+        else if (state.floor >= 45) waveCount = Math.random() < 0.6 ? 3 : 2;
+        else if (state.floor >= 18) waveCount = Math.random() < 0.35 ? 3 : 2;
+        else if (state.floor >= 5) waveCount = Math.random() < 0.55 ? 2 : 1;
+
+        if (state.chaosRushTimer > 0) waveCount += 1;
+
+        const hazardTypes = ['fire', 'saw', 'ice', 'meteor'];
+        for (let w = 0; w < waveCount; w++) {
+          const laneX = 0.07 + Math.random() * 0.86;
+          const spd = (180 + state.floor * 3.1 + (state.isBoss ? 40 : 0)) * floorSpeedScale * 0.92;
+          const hType = state.isChuuni ? 'dark' : hazardTypes[Math.floor(Math.random() * hazardTypes.length)];
+          state.projectiles.push({
+            x: laneX * W,
+            y: enemyY + 18 - w * 22,
+            vx: hType === 'saw' ? (Math.random() - 0.5) * (65 + state.floor * 0.6) : (state.chaosRushTimer > 0 ? (Math.random() - 0.5) * 55 : 0),
+            vy: spd,
+            r: hType === 'meteor' ? 13 : (state.isBoss ? 12 : 10),
+            rot: 0,
+            type: hType
+          });
+        }
+      }
+
+      // 지식 오브(전기) 풍성 낙하
+      orbBonusSpawnTimer -= dt;
+      if (orbBonusSpawnTimer <= 0) {
+        orbBonusSpawnTimer = 0.78;
+        const orbX = 0.12 + Math.random() * 0.76;
+        const isGold = Math.random() < 0.18;
+        state.pickups.push({
+          x: orbX * W,
+          y: enemyY + 18,
+          vy: 175 + state.floor * 1.1,
+          kind: isGold ? 'gold' : 'orb'
+        });
+      }
+
+      if (state.disaster === 'QUAKE' && Math.random() < 0.14) {
+        state.hailstones.push({
+          x: Math.random() * W,
+          y: -14,
+          vx: (Math.random() - 0.5) * 30,
+          vy: (250 + Math.random() * 90) * floorSpeedScale,
+          r: 11,
+          kind: 'rock'
+        });
+      }
+      if (state.disaster === 'HAIL' && Math.random() < 0.25) {
+        state.hailstones.push({
+          x: Math.random() * W,
+          y: -12,
+          vx: (Math.random() - 0.5) * 45,
+          vy: (290 + Math.random() * 110) * floorSpeedScale,
+          r: 8 + Math.random() * 4,
+          kind: 'ice'
+        });
+      }
+      if (state.disaster === 'RAIN') {
+        for (let r = 0; r < 5; r++) {
+          state.rainDrops.push({ x: Math.random() * (W + 60), y: -15, vx: -95, vy: 480 });
+        }
+        if (Math.random() < 0.015) state.lightningFlash = 0.85;
+      }
+      if (state.disaster === 'BLIZZARD') {
+        for (let s = 0; s < 4; s++) {
+          state.snowFlakes.push({
+            x: Math.random() * W,
+            y: -10,
+            vx: (Math.random() - 0.5) * 80,
+            vy: 110 + Math.random() * 70,
+            r: 3 + Math.random() * 3
+          });
+        }
+      }
+      if (state.disaster === 'VOLCANO' && Math.random() < 0.2) {
+        state.snowFlakes.push({
+          x: Math.random() * W,
+          y: -10,
+          vx: (Math.random() - 0.5) * 50,
+          vy: 140 + Math.random() * 80,
+          r: 3.5,
+          ember: true
+        });
+      }
+
+      // 무기 진화 공격 투사체 -> 적 & 보스에게 명중 시 실제 HP 차감
+      const wpn = WEAPONS[state.weaponLv - 1];
+      for (let i = state.bullets.length - 1; i >= 0; i--) {
+        const b = state.bullets[i];
+        b.x += (b.vx || 0) * dt;
+        b.y += b.vy * dt;
+
+        const hitDist = Math.hypot(b.x - ex, b.y - enemyY);
+        if (hitDist < (state.isBoss ? 30 : 24) || b.y < enemyY + 10) {
+          state.bullets.splice(i, 1);
+          const shotDamage = b.dmg || wpn.shotDmg;
+          state.enemyHp = Math.max(0, state.enemyHp - shotDamage);
+          spawnParticles(b.x, enemyY + 12, wpn.color, 6);
+          spawnDmgPopup(ex, enemyY + 18, shotDamage, wpn.color);
+          updateHUD();
+
+          if (state.enemyHp <= 0 && !bulletHitQueuedDefeat) {
+            bulletHitQueuedDefeat = true;
+            state.paused = true;
+            setTimeout(() => {
+              bulletHitQueuedDefeat = false;
+              handleEnemyDefeated();
+            }, 120);
+            return;
+          }
+        }
+      }
+
+      // 일반 장애물 충돌
+      for (let i = state.projectiles.length - 1; i >= 0; i--) {
+        const p = state.projectiles[i];
+        p.x += (p.vx || 0) * dt;
+        p.y += p.vy * dt;
+        p.rot = (p.rot || 0) + dt * 8;
+        if (Math.hypot(p.x - px, p.y - playerY) < p.r + 14) {
+          state.projectiles.splice(i, 1);
+          if (state.rampageTimer > 0) {
+            state.score += 80;
+            state.gold += 6;
+            spawnParticles(px, playerY, '#ffd60a', 14);
+            updateHUD();
+          } else if (state.dashTimer > 0) {
+            showToast('⚡ 회피 대시 성공!');
+          } else if (state.shield) {
+            state.shield = false;
+            SFX.dash();
+            spawnParticles(px, playerY, '#00f5d4', 16);
+            showToast('🛡️ 방어 실드가 공격을 막았습니다!');
+          } else {
+            const dmg = Math.min(42, Math.max(22, Math.round(state.enemyAtk * 0.85)));
+            state.playerHp = Math.max(0, state.playerHp - dmg);
+            state.stunTimer = 1.1;
+            state.hitFlash = 1.0;
+            SFX.hit();
+            spawnParticles(px, playerY, '#ff2a5f', 16);
+            updateHUD();
+            if (state.playerHp <= 0) {
+              endGame(false);
+              return;
+            }
+          }
+          continue;
+        }
+        if (p.y > H + 20) state.projectiles.splice(i, 1);
+      }
+
+      for (let i = state.hailstones.length - 1; i >= 0; i--) {
+        const h = state.hailstones[i];
+        h.x += h.vx * dt;
+        h.y += h.vy * dt;
+        if (Math.hypot(h.x - px, h.y - playerY) < h.r + 13) {
+          state.hailstones.splice(i, 1);
+          if (state.dashTimer <= 0 && state.rampageTimer <= 0) {
+            const dDmg = h.kind === 'rock' ? 22 : 18;
+            state.playerHp = Math.max(0, state.playerHp - dDmg);
+            state.stunTimer = 0.7;
+            state.hitFlash = 0.9;
+            SFX.hit();
+            spawnParticles(px, playerY, h.kind === 'rock' ? '#d97706' : '#bae6fd', 14);
+            showToast(h.kind === 'rock' ? `🪨 낙석 피격! -${dDmg} HP` : `🧊 우박 직격! -${dDmg} HP`);
+            updateHUD();
+            if (state.playerHp <= 0) {
+              endGame(false);
+              return;
+            }
+          }
+          continue;
+        }
+        if (h.y > H + 20) state.hailstones.splice(i, 1);
+      }
+
+      if (state.disaster === 'VOLCANO') {
+        state.lavaVents.forEach(v => {
+          v.phase += dt * 2.4;
+          const erupting = Math.sin(v.phase) > 0.65;
+          if (erupting && state.dashTimer <= 0 && state.stunTimer <= 0 && state.rampageTimer <= 0) {
+            const vx = v.xRatio * W;
+            if (Math.abs(px - vx) < 22) {
+              const lavaDmg = 20;
+              state.playerHp = Math.max(0, state.playerHp - lavaDmg);
+              state.stunTimer = 1.0;
+              state.hitFlash = 0.95;
+              SFX.hit();
+              spawnParticles(px, playerY, '#f97316', 18);
+              showToast(`🌋 용암 분출 피격! -${lavaDmg} HP`);
+              updateHUD();
+              if (state.playerHp <= 0) {
+                endGame(false);
+              }
+            }
+          }
+        });
+        if (state.playerHp <= 0) return;
+      }
+
+      for (let i = state.rainDrops.length - 1; i >= 0; i--) {
+        const rd = state.rainDrops[i];
+        rd.x += rd.vx * dt;
+        rd.y += rd.vy * dt;
+        if (rd.y > H + 20) state.rainDrops.splice(i, 1);
+      }
+      for (let i = state.snowFlakes.length - 1; i >= 0; i--) {
+        const sf = state.snowFlakes[i];
+        sf.x += sf.vx * dt;
+        sf.y += sf.vy * dt;
+        if (sf.y > H + 20) state.snowFlakes.splice(i, 1);
+      }
+
+      const reqOrbs = state.rouletteMod === 'ORB1' ? 1 : 3;
+      for (let i = state.pickups.length - 1; i >= 0; i--) {
+        const pk = state.pickups[i];
+        pk.y += pk.vy * dt;
+        if (Math.hypot(pk.x - px, pk.y - playerY) < 28) {
+          state.pickups.splice(i, 1);
+          if (pk.kind === 'gold') {
+            const g = state.rouletteMod === 'GOLD3' ? 30 : 12;
+            state.gold += g;
+            SFX.orb();
+            spawnParticles(px, playerY, '#ffd60a', 10);
+            addRampageGauge(8);
+            updateHUD();
+            if (checkAndTriggerJiyeonwooBlessing()) return;
+          } else {
+            state.orbs += 1;
+            SFX.orb();
+            spawnParticles(px, playerY, '#00f5d4', 12);
+            addRampageGauge(16);
+            updateHUD();
+            if (state.orbs >= reqOrbs) {
+              state.orbs = 0;
+              updateHUD();
+              openQuizModal();
+              return;
+            } else {
+              if (checkAndTriggerJiyeonwooBlessing()) return;
+            }
+          }
+          continue;
+        }
+        if (pk.y > H + 20) state.pickups.splice(i, 1);
+      }
+
+      for (let i = state.particles.length - 1; i >= 0; i--) {
+        const pt = state.particles[i];
+        pt.x += pt.vx * dt;
+        pt.y += pt.vy * dt;
+        pt.life -= dt;
+        if (pt.life <= 0) state.particles.splice(i, 1);
+      }
+
+      for (let i = state.dmgPopups.length - 1; i >= 0; i--) {
+        const dp = state.dmgPopups[i];
+        dp.y -= 28 * dt;
+        dp.life -= dt;
+        if (dp.life <= 0) state.dmgPopups.splice(i, 1);
+      }
+
+      /* ================= 렌더링 (시공간 대폭주 워프 터널) ================= */
+      ctx.clearRect(0, 0, W, H);
+
+      // 시공간 워프 라인 고속 스크롤
+      state.warpLines.forEach(wl => {
+        wl.y += dt * wl.spd * floorSpeedScale * 0.55;
+        if (wl.y > 1.1) {
+          wl.y = -0.15;
+          wl.x = Math.random();
+        }
+        const lx = wl.x * W;
+        const ly = wl.y * H;
+        ctx.strokeStyle = state.rampageTimer > 0 ? 'rgba(255, 214, 10, 0.35)' : wl.hue + '44';
+        ctx.lineWidth = state.rampageTimer > 0 ? 2.5 : 1.5;
+        ctx.beginPath();
+        ctx.moveTo(lx, ly);
+        ctx.lineTo(lx, ly + wl.len * Math.min(2.2, floorSpeedScale * 0.7));
+        ctx.stroke();
+      });
+
+      // 시공간 트랙 격자
+      ctx.strokeStyle = state.rampageTimer > 0 ? 'rgba(255, 214, 10, 0.3)' : 'rgba(42, 55, 97, 0.32)';
+      ctx.lineWidth = 1;
+      const gridOff = (now * 0.11 * floorSpeedScale) % 36;
+      for (let y = gridOff; y < H; y += 36) {
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(W, y);
+        ctx.stroke();
+      }
+
+      if (state.disaster === 'VOLCANO') {
+        ctx.fillStyle = 'rgba(185, 28, 28, 0.22)';
+        ctx.fillRect(0, 0, W, H);
+        state.lavaVents.forEach(v => {
+          const vx = v.xRatio * W;
+          const s = Math.sin(v.phase);
+          ctx.fillStyle = s > 0.2 ? '#ef4444' : '#78350f';
+          ctx.beginPath();
+          ctx.ellipse(vx, H - 6, 22, 7, 0, 0, Math.PI * 2);
+          ctx.fill();
+
+          if (s > 0.65) {
+            const grad = ctx.createLinearGradient(0, H, 0, H * 0.25);
+            grad.addColorStop(0, '#fef08a');
+            grad.addColorStop(0.4, '#f97316');
+            grad.addColorStop(1, 'rgba(220, 38, 38, 0)');
+            ctx.fillStyle = grad;
+            ctx.fillRect(vx - 16, H * 0.25, 32, H * 0.75);
+          }
+        });
+      }
+
+      if (state.isChuuni) {
+        ctx.save();
+        ctx.translate(W / 2, enemyY + 12);
+        ctx.rotate(now * 0.0015);
+        ctx.strokeStyle = 'rgba(155, 93, 229, 0.45)';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(0, 0, 56, 0, Math.PI * 2);
+        ctx.stroke();
+        for (let k = 0; k < 6; k++) {
+          const a = (Math.PI / 3) * k;
+          ctx.beginPath();
+          ctx.moveTo(Math.cos(a) * 56, Math.sin(a) * 56);
+          ctx.lineTo(Math.cos(a + 2.1) * 56, Math.sin(a + 2.1) * 56);
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      // 보스 레이저 빔 렌더링
+      if (state.isBoss && state.laserState !== 'IDLE') {
+        const beamX = state.laserXRatio * W;
+        if (state.laserState === 'WARN') {
+          ctx.save();
+          ctx.strokeStyle = 'rgba(255, 42, 95, 0.85)';
+          ctx.lineWidth = 3;
+          ctx.setLineDash([8, 6]);
+          ctx.beginPath();
+          ctx.moveTo(beamX, enemyY + 14);
+          ctx.lineTo(beamX, H);
+          ctx.stroke();
+          ctx.fillStyle = 'rgba(255, 42, 95, 0.14)';
+          ctx.fillRect(beamX - 20, enemyY + 14, 40, H);
+          ctx.restore();
+        } else if (state.laserState === 'FIRE') {
+          ctx.save();
+          const lGrad = ctx.createLinearGradient(beamX - 24, 0, beamX + 24, 0);
+          lGrad.addColorStop(0, 'rgba(255, 42, 95, 0)');
+          lGrad.addColorStop(0.3, 'rgba(255, 42, 95, 0.88)');
+          lGrad.addColorStop(0.5, '#ffffff');
+          lGrad.addColorStop(0.7, 'rgba(255, 42, 95, 0.88)');
+          lGrad.addColorStop(1, 'rgba(255, 42, 95, 0)');
+          ctx.fillStyle = lGrad;
+          ctx.fillRect(beamX - 24, enemyY + 10, 48, H);
+          ctx.restore();
+        }
+      }
+
+      // 적 & 보스 캐릭터 렌더링
+      ctx.save();
+      ctx.translate(ex, enemyY);
+      if (state.isChuuni) {
+        ctx.fillStyle = '#3b0764';
+        ctx.beginPath();
+        ctx.moveTo(-16, 0);
+        ctx.lineTo(-48, -18 + Math.sin(now * 0.01) * 6);
+        ctx.lineTo(-34, 14);
+        ctx.closePath();
+        ctx.fill();
+        ctx.beginPath();
+        ctx.moveTo(16, 0);
+        ctx.lineTo(48, -18 + Math.sin(now * 0.01) * 6);
+        ctx.lineTo(34, 14);
+        ctx.closePath();
+        ctx.fill();
+      }
+      ctx.fillStyle = state.isBoss ? '#ff2a5f' : '#f97316';
+      ctx.beginPath();
+      ctx.arc(0, 0, state.isBoss ? 22 : 16, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = '#fff';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      ctx.fillStyle = '#fff';
+      ctx.font = 'bold 16px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(state.isChuuni ? '👿' : (state.isBoss ? '👹' : '👾'), 0, 1);
+      ctx.restore();
+
+      if (state.bombWaveAnim > 0) {
+        ctx.save();
+        const rad = (1 - state.bombWaveAnim) * 140 + 20;
+        ctx.strokeStyle = `rgba(255, 214, 10, ${state.bombWaveAnim})`;
+        ctx.lineWidth = 8 * state.bombWaveAnim;
+        ctx.beginPath();
+        ctx.arc(ex, enemyY, rad, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      if (state.slashAnim > 0) {
+        ctx.save();
+        ctx.strokeStyle = `rgba(255, 214, 10, ${state.slashAnim})`;
+        ctx.lineWidth = 5;
+        ctx.beginPath();
+        ctx.moveTo(ex - 36, enemyY - 24);
+        ctx.lineTo(ex + 36, enemyY + 24);
+        ctx.moveTo(ex + 36, enemyY - 24);
+        ctx.lineTo(ex - 36, enemyY + 24);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // 무기 진화 단계별 전방 공격 이펙트
+      state.bullets.forEach(b => {
+        ctx.save();
+        ctx.translate(b.x, b.y);
+        if (b.lv === 1) {
+          ctx.fillStyle = '#d97706';
+          ctx.beginPath();
+          ctx.arc(0, 0, 4.5, 0, Math.PI * 2);
+          ctx.fill();
+        } else if (b.lv === 2) {
+          ctx.strokeStyle = '#2dd4bf';
+          ctx.lineWidth = 3.5;
+          ctx.beginPath();
+          ctx.arc(0, 4, 11, Math.PI * 1.15, Math.PI * 1.85);
+          ctx.stroke();
+        } else if (b.lv === 3) {
+          ctx.fillStyle = '#f97316';
+          ctx.beginPath();
+          ctx.arc(0, 0, 6.5, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = '#fef08a';
+          ctx.beginPath();
+          ctx.arc(0, -1, 3.2, 0, Math.PI * 2);
+          ctx.fill();
+        } else if (b.lv === 4) {
+          ctx.strokeStyle = '#ff2a5f';
+          ctx.lineWidth = 4;
+          ctx.beginPath();
+          ctx.arc(0, 0, 12, 0, Math.PI * 2);
+          ctx.stroke();
+        } else if (b.lv === 5) {
+          ctx.fillStyle = '#f0abfc';
+          ctx.fillRect(-3.5, -15, 7, 30);
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(-1.5, -15, 3, 30);
+        } else {
+          ctx.fillStyle = '#ffd60a';
+          ctx.beginPath();
+          ctx.moveTo(0, -15);
+          ctx.lineTo(9, 7);
+          ctx.lineTo(0, 2);
+          ctx.lineTo(-9, 7);
+          ctx.closePath();
+          ctx.fill();
+        }
+        ctx.restore();
+      });
+
+      // 지식 오브(전기) & 골드
+      state.pickups.forEach(pk => {
+        ctx.beginPath();
+        ctx.arc(pk.x, pk.y, 12, 0, Math.PI * 2);
+        ctx.fillStyle = pk.kind === 'gold' ? '#ffd60a' : '#00f5d4';
+        ctx.fill();
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+        ctx.fillStyle = '#050814';
+        ctx.font = 'bold 12px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(pk.kind === 'gold' ? 'G' : '⚡', pk.x, pk.y + 0.5);
+      });
+
+      // 다채로운 장애물
+      state.projectiles.forEach(p => {
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot || 0);
+        if (p.type === 'saw') {
+          ctx.fillStyle = '#cbd5e1';
+          ctx.strokeStyle = '#ff2a5f';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          for (let s = 0; s < 8; s++) {
+            const a = (Math.PI * 2 * s) / 8;
+            const rOut = p.r + 3;
+            const rIn = p.r - 3;
+            ctx.lineTo(Math.cos(a) * rOut, Math.sin(a) * rOut);
+            ctx.lineTo(Math.cos(a + 0.38) * rIn, Math.sin(a + 0.38) * rIn);
+          }
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+        } else if (p.type === 'ice') {
+          ctx.fillStyle = '#38bdf8';
+          ctx.strokeStyle = '#e0f2fe';
+          ctx.lineWidth = 1.8;
+          ctx.beginPath();
+          ctx.moveTo(0, -p.r - 3);
+          ctx.lineTo(p.r, 0);
+          ctx.lineTo(0, p.r + 3);
+          ctx.lineTo(-p.r, 0);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+        } else if (p.type === 'meteor') {
+          ctx.fillStyle = '#78350f';
+          ctx.strokeStyle = '#f59e0b';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.arc(0, 0, p.r, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+        } else {
+          ctx.beginPath();
+          ctx.arc(0, 0, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = p.type === 'dark' ? '#a855f7' : '#ff2a5f';
+          ctx.fill();
+          ctx.strokeStyle = '#fde047';
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+        }
+        ctx.restore();
+      });
+
+      // 돌발 거대 장애물 렌더링
+      state.suddenGiants.forEach(g => {
+        ctx.save();
+        ctx.translate(g.x, g.y);
+        ctx.rotate(g.rot);
+        ctx.fillStyle = g.kind === 'saw' ? '#e2e8f0' : (g.kind === 'meteor' ? '#92400e' : (g.kind === 'chick_bomb' ? '#f59e0b' : '#dc2626'));
+        ctx.strokeStyle = '#fde047';
+        ctx.lineWidth = 3.5;
+        ctx.beginPath();
+        ctx.arc(0, 0, g.r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.font = 'bold 26px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(g.kind === 'saw' ? '⚙️' : (g.kind === 'meteor' ? '☄️' : (g.kind === 'chick_bomb' ? '🐥' : '🔥')), 0, 1);
+        ctx.restore();
+      });
+
+      state.hailstones.forEach(h => {
+        ctx.beginPath();
+        ctx.arc(h.x, h.y, h.r, 0, Math.PI * 2);
+        ctx.fillStyle = h.kind === 'rock' ? '#92400e' : '#e0f2fe';
+        ctx.fill();
+        ctx.strokeStyle = h.kind === 'rock' ? '#f59e0b' : '#38bdf8';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+      });
+
+      // 플레이어 캐릭터 (대폭주 피버 시 황금 아우라!)
+      ctx.save();
+      ctx.translate(px, playerY);
+      if (state.rampageTimer > 0) {
+        ctx.strokeStyle = '#ffd60a';
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.arc(0, 0, 26 + Math.sin(now * 0.03) * 3, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+      if (state.dashTimer > 0) {
+        ctx.globalAlpha = 0.55;
+        ctx.strokeStyle = '#00f5d4';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.arc(0, 0, 22, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+      if (state.shield) {
+        ctx.strokeStyle = '#34d399';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.arc(0, 0, 20, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+      if (state.weaponLv >= 3) {
+        ctx.fillStyle = wpn.color;
+        ctx.beginPath();
+        ctx.moveTo(-12, 0);
+        ctx.lineTo(12, 0);
+        ctx.lineTo(16, 16);
+        ctx.lineTo(-16, 16);
+        ctx.closePath();
+        ctx.fill();
+      }
+      ctx.fillStyle = state.rampageTimer > 0 ? '#ffd60a' : (state.stunTimer > 0 ? '#64748b' : (state.disaster ? '#93c5fd' : '#38bdf8'));
+      ctx.beginPath();
+      ctx.arc(0, 0, 14, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = '#fff';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      if (state.weaponLv >= 5 || state.rampageTimer > 0) {
+        ctx.font = '13px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('👑', 0, -18);
+      }
+      ctx.restore();
+
+      state.particles.forEach(pt => {
+        ctx.globalAlpha = Math.max(0, pt.life * 1.5);
+        ctx.fillStyle = pt.color;
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, pt.size, 0, Math.PI * 2);
+        ctx.fill();
+      });
+      ctx.globalAlpha = 1;
+
+      // 실시간 무기 공격 데미지 숫자 팝업
+      state.dmgPopups.forEach(dp => {
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, dp.life * 1.5);
+        ctx.font = '900 13px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.strokeStyle = '#050814';
+        ctx.lineWidth = 3;
+        ctx.strokeText(dp.text, dp.x, dp.y);
+        ctx.fillStyle = dp.color;
+        ctx.fillText(dp.text, dp.x, dp.y);
+        ctx.restore();
+      });
+
+      if (state.disaster) {
+        const vig = ctx.createRadialGradient(px, playerY, 55, W / 2, H / 2, Math.max(W, H) * 0.72);
+        vig.addColorStop(0, 'rgba(6, 10, 24, 0.08)');
+        vig.addColorStop(1, 'rgba(3, 6, 18, 0.66)');
+        ctx.fillStyle = vig;
+        ctx.fillRect(0, 0, W, H);
+      }
+
+      if (state.disaster === 'RAIN') {
+        ctx.strokeStyle = 'rgba(147, 197, 253, 0.75)';
+        ctx.lineWidth = 1.5;
+        state.rainDrops.forEach(rd => {
+          ctx.beginPath();
+          ctx.moveTo(rd.x, rd.y);
+          ctx.lineTo(rd.x - 5, rd.y + 16);
+          ctx.stroke();
+        });
+      }
+
+      if (state.disaster === 'BLIZZARD' || state.disaster === 'VOLCANO') {
+        state.snowFlakes.forEach(sf => {
+          ctx.beginPath();
+          ctx.arc(sf.x, sf.y, sf.r, 0, Math.PI * 2);
+          ctx.fillStyle = sf.ember ? '#fb923c' : 'rgba(255, 255, 255, 0.85)';
+          ctx.fill();
+        });
+      }
+
+      if (state.critFlash > 0) {
+        ctx.fillStyle = `rgba(255, 214, 10, ${state.critFlash * 0.35})`;
+        ctx.fillRect(0, 0, W, H);
+      }
+      if (state.lightningFlash > 0) {
+        ctx.fillStyle = `rgba(255, 255, 255, ${state.lightningFlash * 0.55})`;
+        ctx.fillRect(0, 0, W, H);
+      }
+      if (state.hitFlash > 0) {
+        ctx.fillStyle = `rgba(255, 42, 95, ${state.hitFlash * 0.45})`;
+        ctx.fillRect(0, 0, W, H);
+      }
+    } catch (loopErr) {
+      // 런타임 오류 발생 시에도 게임 루프가 절대 멈추지 않도록 보호
+    }
+  }
+
+  /* =========================================================
+     11. 퀴즈 공격 & 단계 상승 시 1문제만 틀려도 대자연 잡도리 타임 발동!
+  ========================================================= */
+  let quizAnsweredLock = false;
+
+  function openQuizModal() {
+    clearInterval(state.quizTimerId);
+    quizAnsweredLock = false;
+    const q = nextQuestion();
+    state.currentQuiz = q;
+
+    const isMirror = state.rouletteMod === 'MIRROR' ||
+      state.bossGimmick === 'MIRROR' ||
+      state.bossGimmick === 'MIRROR_TIMER' ||
+      state.bossGimmick === 'CHUUNI';
+
+    const isWhisper = state.bossGimmick === 'WHISPER';
+    const isDarkSeal = state.bossGimmick === 'CHUUNI';
+
+    $('darkSealMask').style.display = isDarkSeal ? 'block' : 'none';
+    const topicEl = $('quizTopic');
+    topicEl.textContent = `${q.cat} · ${q.topic}`;
+    topicEl.className = 'quiz-tag';
+    if (q.cat === '한국사') topicEl.classList.add('kh');
+    else if (q.cat === '스페셜') topicEl.classList.add('sp');
+
+    $('quizGimmickTag').textContent = state.isBoss
+      ? BOSSES[state.floor].label
+      : (isMirror ? '🪞 거울의 저주' : '');
+    $('quizQuestionText').textContent = q.q;
+
+    const indices = [0, 1, 2, 3].sort(() => Math.random() - 0.5);
+    const optsWrap = $('quizOptions');
+    optsWrap.innerHTML = '';
+
+    const fakeWhispers = [' (이거 찍어~)', ' (정답일지도?)', ' (속지 마!)'];
+
+    indices.forEach((origIdx, dispIdx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'opt-btn';
+
+      const cleanOptionText = q.opts[origIdx];
+      let labelTxt = cleanOptionText;
+      if (isWhisper && origIdx !== q.ans) {
+        labelTxt += fakeWhispers[dispIdx % fakeWhispers.length];
+      }
+
+      const numSpan = document.createElement('span');
+      numSpan.className = 'opt-num';
+      numSpan.textContent = dispIdx + 1;
+
+      const txtSpan = document.createElement('span');
+      txtSpan.textContent = labelTxt;
+      if (isMirror) txtSpan.classList.add('mirror-text');
+
+      btn.appendChild(numSpan);
+      btn.appendChild(txtSpan);
+
+      bindTap(btn, () => handleQuizAnswer(origIdx === q.ans, cleanOptionText, false));
+      optsWrap.appendChild(btn);
+    });
+
+    let limit = 12.0;
+    if (state.bossGimmick === 'TIMER9') limit = 9.0;
+    else if (state.bossGimmick === 'MIRROR_TIMER') limit = 8.0;
+    else if (state.bossGimmick === 'BLITZ5' || state.bossGimmick === 'CHUUNI') limit = 6.0;
+
+    state.quizTimeLeft = limit;
+    $('quizTimerText').textContent = `${state.quizTimeLeft.toFixed(1)}s`;
+    openModal('overlayQuiz');
+
+    state.quizTimerId = setInterval(() => {
+      if (quizAnsweredLock) return;
+      state.quizTimeLeft = Math.max(0, state.quizTimeLeft - 0.1);
+      $('quizTimerText').textContent = `${state.quizTimeLeft.toFixed(1)}s`;
+      if (state.quizTimeLeft <= 0) {
+        clearInterval(state.quizTimerId);
+        handleQuizAnswer(false, '⏰ 시간 초과 (미선택)', true);
+      }
+    }, 100);
+  }
+
+  function handleQuizAnswer(isCorrect, chosenText, isTimeout = false) {
+    if (quizAnsweredLock) return;
+    quizAnsweredLock = true;
+    clearInterval(state.quizTimerId);
+    closeModal('overlayQuiz', false);
+
+    if (isCorrect) {
+      state.wrongStreak = 0;
+      state.combo += 1;
+      if (state.combo > state.maxCombo) state.maxCombo = state.combo;
+      if (state.combo >= 5) unlockBadge('combo_5');
+      if (state.combo >= 10) unlockBadge('combo_10');
+      addRampageGauge(28);
+      SFX.orb();
+      openMashAttack();
+    } else {
+      state.combo = 0;
+      state.wrongStreak += 1;
+
+      const hpLoss = Math.min(60, Math.max(35, state.enemyAtk + Math.floor(state.floor * 0.25)));
+      state.playerHp = Math.max(0, state.playerHp - hpLoss);
+      state.hitFlash = 1.0;
+      SFX.wrong();
+
+      const q = state.currentQuiz;
+      const correctText = q ? q.opts[q.ans] : '';
+      if (q) {
+        state.wrongLogs.push({
+          floor: state.floor,
+          q: q.q,
+          userAns: chosenText,
+          correctAns: correctText
+        });
+      }
+
+      updateHUD();
+
+      // STAGE 15 이상 고단계에서는 1문제만 틀려도 즉시 대자연 잡도리 타임 발동! (14단계 이하는 2연속 오답 시 발동)
+      const isHighStage = state.floor >= 15;
+      if (isHighStage || state.wrongStreak >= 2) {
+        state.wrongStreak = 0;
+        state.pendingDisasterAfterNote = true;
+      } else {
+        state.pendingDisasterAfterNote = false;
+      }
+
+      openImmediateErrorNote(q ? q.q : '', chosenText, correctText, hpLoss, isTimeout, state.pendingDisasterAfterNote, isHighStage);
+    }
+  }
+
+  function openImmediateErrorNote(questionStr, userChoiceStr, correctChoiceStr, hpLoss, isTimeout, willTriggerDisaster, isHighStage) {
+    $('enBadge').textContent = isTimeout ? '⏰ 시간 초과 · 즉시 오답노트' : '❌ 오답 · 즉시 오답노트';
+    $('enDamageTag').textContent = `-${hpLoss} HP 차감`;
+    $('enQuestionText').textContent = questionStr;
+    $('enUserChoiceText').textContent = userChoiceStr;
+    $('enCorrectChoiceText').textContent = correctChoiceStr;
+
+    const noticeEl = $('enDisasterNotice');
+    if (willTriggerDisaster && state.playerHp > 0) {
+      noticeEl.textContent = isHighStage
+        ? '⚠️ STAGE 15+ 고단계 경고! 1오답 즉시 대자연 잡도리 타임이 발동합니다!'
+        : '⚠️ 2연속 오답 경고! 확인을 누르면 대자연 잡도리 타임이 발동합니다!';
+      noticeEl.style.display = 'block';
+    } else {
+      noticeEl.style.display = 'none';
+    }
+
+    const confirmBtn = $('btnConfirmErrorNote');
+    confirmBtn.disabled = true;
+    confirmBtn.textContent = '잠시 후 확인 가능...';
+    openModal('overlayErrorNote');
+
+    setTimeout(() => {
+      confirmBtn.disabled = false;
+      confirmBtn.textContent = '확인했어요 (계속하기) ▶';
+    }, 650);
+  }
+
+  /* =========================================================
+     12. 정답 후 3초 광클 연타 -> 폭탄 폭발음 -> '띠링띠링~' 알림 + 1.2초 터치 잠금 쌤들 명언/특수 카드
+  ========================================================= */
+  function openMashAttack() {
+    clearInterval(state.mashTimerId);
+    state.mashCount = 0;
+    const wpn = WEAPONS[state.weaponLv - 1];
+    $('mashWeaponTitle').textContent = `Lv.${wpn.lv} ${wpn.name} 필살 연타!`;
+    $('mashCountText').textContent = '0회 (100%)';
+
+    let tLeft = 3.0;
+    $('mashTimeText').textContent = '남은 시간: 3.0초';
+    openModal('overlayMash');
+
+    state.mashTimerId = setInterval(() => {
+      tLeft = Math.max(0, tLeft - 0.1);
+      $('mashTimeText').textContent = `남은 시간: ${tLeft.toFixed(1)}초`;
+      if (tLeft <= 0) {
+        clearInterval(state.mashTimerId);
+        finishMashAttack();
+      }
+    }, 100);
+  }
+
+  function finishMashAttack() {
+    closeModal('overlayMash', false);
+    const mult = Math.min(2.6, 1.0 + state.mashCount * 0.065);
+    const rouletteMult = state.rouletteMod === 'ATK2' ? 2.2 : 1.0;
+    const dmg = Math.max(10, Math.round(state.atk * mult * rouletteMult));
+
+    state.enemyHp = Math.max(0, state.enemyHp - dmg);
+    state.slashAnim = 1.0;
+    state.bombWaveAnim = 1.0;
+    state.critFlash = 0.85;
+    SFX.bombExplosion();
+
+    const baseGold = state.isBoss ? 55 : 35;
+    const goldGain = Math.round(baseGold * (state.rouletteMod === 'GOLD3' ? 3 : 1));
+    const scoreGain = Math.round((100 + state.floor * 12) * mult * (1 + state.combo * 0.1));
+
+    state.gold += goldGain;
+    state.score += scoreGain;
+    updateHUD();
+
+    state.pendingEnemyDefeatedAfterQuote = (state.enemyHp <= 0);
+    openQuoteShowcaseCard(dmg, goldGain, scoreGain);
+  }
+
+  function openQuoteShowcaseCard(dmg, goldGain, scoreGain) {
+    clearInterval(state.quoteLockTimerId);
+    setTimeout(() => SFX.ddiringDdiring(), 220);
+
+    const card = nextQuoteCard();
+    state.pendingSpecialCutAfterQuote = card.specialCut || null;
+
+    $('quoteDamageBadge').textContent = `💣 ${dmg} DMG (+${goldGain}G, +${scoreGain}점)`;
+    $('quoteArtStage').innerHTML = card.svg;
+    $('quoteTitleTag').textContent = card.tag;
+    $('quoteMainText').textContent = card.quote;
+    $('quoteSubText').textContent = card.sub;
+
+    const btn = $('btnQuoteContinue');
+    const barFill = $('quoteLockBarFill');
+    btn.disabled = true;
+    barFill.style.width = '100%';
+
+    const lockTotal = 1.2;
+    let remain = lockTotal;
+    btn.textContent = `🔒 터치 보호 중... (${remain.toFixed(1)}초)`;
+
+    openModal('overlayQuoteCard');
+
+    state.quoteLockTimerId = setInterval(() => {
+      remain = Math.max(0, remain - 0.1);
+      const pct = (remain / lockTotal) * 100;
+      barFill.style.width = `${pct}%`;
+
+      if (remain > 0) {
+        btn.textContent = `🔒 터치 보호 중... (${remain.toFixed(1)}초)`;
+      } else {
+        clearInterval(state.quoteLockTimerId);
+        btn.disabled = false;
+        btn.textContent = state.pendingSpecialCutAfterQuote
+          ? '✨ 특수 이벤트 보기 ▶'
+          : (state.pendingEnemyDefeatedAfterQuote ? '🎉 적 격파! 다음 스테이지로 ▶' : '⚔️ 대폭주 계속하기 ▶');
+      }
+    }, 100);
+  }
+
+  /* =========================================================
+     13. 적 격파 -> 보스 도박 / 보너스 문제 / 다음 스테이지 룰렛
+  ========================================================= */
+  function handleEnemyDefeated() {
+    clearDisaster();
+    if (state.floor === 1) unlockBadge('first_kill');
+    if (state.floor === 50) unlockBadge('floor_50');
+    if (state.floor === 100) unlockBadge('floor_100');
+
+    if (state.floor === 100) {
+      showToast('👿 101 히든 보스가 시공간을 찢고 나타납니다!');
+      setupFloor(101);
+      state.paused = false;
+      lastFrameTime = performance.now();
+      return;
+    }
+
+    if (state.floor >= 101) {
+      unlockBadge('floor_101');
+      endGame(true);
+      return;
+    }
+
+    if (state.isBoss && state.gold > 0) {
+      $('gambleGoldText').textContent = `${state.gold}G`;
+      openModal('overlayGamble');
+      return;
+    }
+
+    proceedAfterClear();
+  }
+
+  function proceedAfterClear() {
+    const nextF = state.floor + 1;
+    if (nextF % 10 !== 0 && nextF < 100 && Math.random() < 0.24) {
+      triggerBonusSequence();
+    } else {
+      openFloorRoulette(nextF);
+    }
+  }
+
+  let currentBonusObj = null;
+
+  function triggerBonusSequence() {
+    SFX.bonusFanfare();
+    triggerDualVibration([120, 60, 120, 60, 200], false);
+    openModal('overlayBonusFlash');
+    setTimeout(() => {
+      closeModal('overlayBonusFlash', false);
+      const bq = nextBonusQuiz();
+      currentBonusObj = bq;
+      $('bonusQuestionText').textContent = bq.q;
+      const optWrap = $('bonusOptions');
+      const subWrap = $('bonusSubjectiveWrap');
+      optWrap.innerHTML = '';
+
+      if (bq.type === 'subjective') {
+        optWrap.style.display = 'none';
+        subWrap.style.display = 'flex';
+        $('bonusSubjectiveInput').value = '';
+      } else {
+        subWrap.style.display = 'none';
+        optWrap.style.display = 'flex';
+        bq.opts.forEach((txt, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'opt-btn';
+          btn.innerHTML = `<span class="opt-num">${idx + 1}</span><span>${txt}</span>`;
+          bindTap(btn, () => resolveBonusAnswer(idx === bq.ans));
+          optWrap.appendChild(btn);
+        });
+      }
+      openModal('overlayBonusQuiz');
+    }, 1500);
+  }
+
+  function resolveBonusAnswer(isCorrect) {
+    closeModal('overlayBonusQuiz', false);
+    if (isCorrect) {
+      unlockBadge('bonus_clear');
+      SFX.blessing();
+      const jumped = Math.min(100, state.floor + 5);
+      state.atk += 5;
+      state.gold += 3000;
+      state.score += 2500;
+      state.playerHp = state.maxHp;
+      showToast(`🌟 보너스 정답! STAGE ${jumped}로 5단계 점프 & +3,000G!`);
+      setupFloor(jumped);
+      if (jumped % 10 !== 0) {
+        state.paused = false;
+        lastFrameTime = performance.now();
+      }
+    } else {
+      SFX.wrong();
+      showToast('😢 보너스 문제 오답! 다음 스테이지로 이동합니다.');
+      openFloorRoulette(state.floor + 1);
+    }
+  }
+
+  function openFloorRoulette(nextFloor) {
+    const mods = [
+      { id: 'NONE', title: '평온한 시공간', desc: '특수 변수 없이 실력으로 돌파합니다.' },
+      { id: 'GOLD3', title: '💰 골드 3배 대박!', desc: '이번 스테이지 획득 골드가 3배가 됩니다.' },
+      { id: 'ORB1', title: '⚡ 초고속 충전!', desc: '전기 오브 1개만 먹어도 즉시 퀴즈가 발동합니다.' },
+      { id: 'ATK2', title: '🔥 공격력 2.2배 폭주!', desc: '이번 스테이지 최종 공격 피해가 2.2배 증가합니다.' },
+      { id: 'SHIELD', title: '🛡️ 수호 방패 지급!', desc: '적 탄막 1회를 막아주는 실드가 생성됩니다.' },
+      { id: 'MIRROR', title: '🪞 거울의 저주 (미러링)', desc: '퀴즈 보기 글자가 좌우 거울 반전으로 출제됩니다!' }
+    ];
+    const picked = mods[Math.floor(Math.random() * mods.length)];
+    state.rouletteMod = picked.id;
+    state._pendingFloor = nextFloor;
+
+    $('rouletteDisplay').textContent = '🎰 회전 중...';
+    $('rouletteDesc').textContent = '';
+    openModal('overlayRoulette');
+
+    setTimeout(() => {
+      SFX.orb();
+      $('rouletteDisplay').textContent = picked.title;
+      $('rouletteDesc').textContent = picked.desc;
+    }, 500);
+  }
+
+  /* =========================================================
+     14. 무기 진화 대장간 & 보급 상점 & 움직이는 이주은T/천사/개구리 컷인
+  ========================================================= */
+  function openForge() {
+    SFX.click();
+    $('forgeGoldText').textContent = `${state.gold}G`;
+    const list = $('forgeList');
+    list.innerHTML = '';
+
+    WEAPONS.forEach(w => {
+      const row = document.createElement('div');
+      row.className = 'item-row';
+      const isOwned = state.weaponLv >= w.lv;
+      const isNext = state.weaponLv + 1 === w.lv;
+
+      let btnHtml = '';
+      if (isOwned) {
+        btnHtml = `<span style="font-size:11px; font-weight:900; color:var(--cyan);">장착 완료</span>`;
+      } else if (isNext) {
+        btnHtml = `<button type="button" class="buy-btn" ${state.gold < w.cost ? 'disabled' : ''}>${w.cost}G 진화</button>`;
+      } else {
+        btnHtml = `<span style="font-size:11px; color:var(--muted);">이전 단계 필요</span>`;
+      }
+
+      row.innerHTML = `
+        <div class="item-info">
+          <h4 style="color:${w.color};">Lv.${w.lv} ${w.name}</h4>
+          <p>${w.desc}</p>
+        </div>
+        ${btnHtml}
+      `;
+
+      if (isNext) {
+        const b = row.querySelector('button');
+        bindTap(b, () => {
+          if (state.gold < w.cost) return;
+          state.gold -= w.cost;
+          state.weaponLv = w.lv;
+          state.atk += w.atkBonus;
+          unlockBadge('forge_1');
+          updateHUD();
+          closeModal('overlayForge', false);
+          playCutscene('FORGE', `⚒️ Lv.${w.lv} ${w.name} 진화 완료!`, `공격력 +${w.atkBonus} 상승 & 전방 공격 이펙트가 진화했습니다!`);
+        });
+      }
+      list.appendChild(row);
+    });
+
+    openModal('overlayForge');
+  }
+
+  function openShop(isBossPrep = false) {
+    SFX.click();
+    $('shopTitle').textContent = isBossPrep ? `⚠️ ${state.floor} 스테이지 보스전 대비 상점` : '🛒 대폭주 보급 상점';
+    $('shopGoldText').textContent = `${state.gold}G`;
+
+    const items = [
+      { name: '⚔️ 공격력 +2 연마', desc: '영구 공격력 +2 증가', cost: 240, fn: () => { state.atk += 2; } },
+      { name: '🗡️ 공격력 +4 특훈', desc: '영구 공격력 +4 증가', cost: 490, fn: () => { state.atk += 4; } },
+      { name: '🧪 응급 회복 물약 (HP +50)', desc: '체력을 50 회복합니다', cost: 190, fn: () => { state.playerHp = Math.min(state.maxHp, state.playerHp + 50); } },
+      { name: '💖 완전 회복 비약 (HP 100%)', desc: '체력을 100% 모두 회복합니다', cost: 360, fn: () => { state.playerHp = state.maxHp; } },
+      { name: '🛡️ 수호 방패(실드) 충전', desc: '적 탄막 1회 완벽 방어', cost: 260, fn: () => { state.shield = true; } },
+      { name: '🦸 히든 영웅 1회 소환권', desc: '이순신·킬방원 등 영웅 소환', cost: 520, fn: () => { state.heroTickets += 1; } }
+    ];
+
+    const list = $('shopList');
+    list.innerHTML = '';
+
+    items.forEach(it => {
+      const row = document.createElement('div');
+      row.className = 'item-row';
+      row.innerHTML = `
+        <div class="item-info">
+          <h4>${it.name}</h4>
+          <p>${it.desc}</p>
+        </div>
+        <button type="button" class="buy-btn" ${state.gold < it.cost ? 'disabled' : ''}>${it.cost}G</button>
+      `;
+      bindTap(row.querySelector('button'), () => {
+        if (state.gold < it.cost) return;
+        state.gold -= it.cost;
+        it.fn();
+        SFX.orb();
+        updateHUD();
+        openShop(isBossPrep);
+      });
+      list.appendChild(row);
+    });
+
+    openModal('overlayShop');
+  }
+
+  function playCutscene(mode, title, desc, onDone = null) {
+    cancelAnimationFrame(state.cutsceneRaf);
+    state.cutsceneAfterCallback = onDone;
+    $('cutsceneHeader').textContent = title;
+    $('cutsceneDesc').textContent = desc;
+    openModal('overlayCutscene');
+
+    const c = $('cutsceneCanvas');
+    const cctx = c.getContext('2d');
+    const startT = performance.now();
+
+    if (mode === 'FORGE') SFX.forge();
+    else if (mode === 'BLESSING') SFX.blessing();
+    else if (mode === 'JUEUN_SMASH') SFX.chickSmash();
+    else if (mode === 'FROG_HORROR') SFX.frogHorror();
+    else if (mode === 'kilbangwon') SFX.heroKilbangwon();
+    else if (mode === 'yisunsin') SFX.heroYisunsin();
+    else SFX.bonusFanfare();
+
+    function drawCut(now) {
+      const t = (now - startT) / 1000;
+      const W = c.width, H = c.height;
+      cctx.clearRect(0, 0, W, H);
+
+      if (mode === 'JUEUN_SMASH') {
+        // 움직이는 '안마봉 박살내는 이주은T' 커스텀 캔버스 애니메이션!
+        const bg = cctx.createRadialGradient(W / 2, H / 2, 10, W / 2, H / 2, 195);
+        bg.addColorStop(0, '#451a03');
+        bg.addColorStop(1, '#090b16');
+        cctx.fillStyle = bg;
+        cctx.fillRect(0, 0, W, H);
+
+        // 번개 충격파 방사선
+        cctx.strokeStyle = '#fde047';
+        cctx.lineWidth = 3;
+        for (let r = 0; r < 12; r++) {
+          const ang = (Math.PI * 2 * r) / 12 + t * 2.0;
+          cctx.beginPath();
+          cctx.moveTo(W * 0.62 + Math.cos(ang) * 24, H * 0.52 + Math.sin(ang) * 24);
+          cctx.lineTo(W * 0.62 + Math.cos(ang) * 145, H * 0.52 + Math.sin(ang) * 145);
+          cctx.stroke();
+        }
+
+        // 왼쪽: 표정 굳히고 "인사하지마라ㅡㅡ" 포스로 힘을 주는 이주은T 움직이는 그림
+        const jx = W * 0.28 + Math.sin(t * 28) * 2.5;
+        const jy = H * 0.54 + Math.abs(Math.sin(t * 8)) * -4;
+
+        // 긴 생머리 뒷머리카락
+        cctx.fillStyle = '#1e1b4b';
+        cctx.beginPath();
+        cctx.arc(jx, jy + 10, 34, 0, Math.PI * 2);
+        cctx.fillRect(jx - 34, jy + 10, 68, 46);
+        cctx.fill();
+
+        // 상체 옷
+        cctx.fillStyle = '#334155';
+        cctx.beginPath();
+        cctx.moveTo(jx - 26, jy + 30);
+        cctx.lineTo(jx + 26, jy + 30);
+        cctx.lineTo(jx + 34, H);
+        cctx.lineTo(jx - 34, H);
+        cctx.closePath();
+        cctx.fill();
+
+        // 얼굴
+        cctx.fillStyle = '#fed7aa';
+        cctx.beginPath();
+        cctx.arc(jx, jy, 28, 0, Math.PI * 2);
+        cctx.fill();
+        cctx.strokeStyle = '#1e293b';
+        cctx.lineWidth = 2.5;
+        cctx.stroke();
+
+        // 앞머리
+        cctx.fillStyle = '#1e1b4b';
+        cctx.beginPath();
+        cctx.arc(jx, jy - 4, 28, Math.PI, Math.PI * 2);
+        cctx.fill();
+
+        // ㅡㅡ 표정 (일자로 뜬 눈과 무표정 입)
+        cctx.strokeStyle = '#0f172a';
+        cctx.lineWidth = 3.5;
+        cctx.beginPath();
+        cctx.moveTo(jx - 16, jy - 3);
+        cctx.lineTo(jx - 5, jy - 3);
+        cctx.moveTo(jx + 5, jy - 3);
+        cctx.lineTo(jx + 16, jy - 3);
+        // ㅡㅡ 입
+        cctx.moveTo(jx - 9, jy + 13);
+        cctx.lineTo(jx + 9, jy + 13);
+        cctx.stroke();
+
+        // 이마 위 빠직 💢 마크
+        cctx.font = '22px sans-serif';
+        cctx.fillText('💢', jx + 18, jy - 24);
+
+        // 양팔이 오른쪽 안마봉을 쥐고 내리치는 움직임
+        const armSwing = Math.sin(t * 14) * 10;
+        cctx.strokeStyle = '#fed7aa';
+        cctx.lineWidth = 11;
+        cctx.lineCap = 'round';
+        cctx.beginPath();
+        cctx.moveTo(jx + 22, jy + 38);
+        cctx.lineTo(W * 0.55, H * 0.56 + armSwing);
+        cctx.stroke();
+
+        // 오른쪽: 두 동강 박살 나며 솜이 튀는 병아리 안마봉!
+        const bx = W * 0.64;
+        const by = H * 0.52;
+        const splitOffset = Math.min(44, t * 80);
+
+        // 부러진 손잡이 막대
+        cctx.save();
+        cctx.translate(bx, by + 36);
+        cctx.rotate(Math.sin(t * 18) * 0.25);
+        cctx.fillStyle = '#f59e0b';
+        cctx.fillRect(-7, -20, 14, 65);
+        cctx.restore();
+
+        // 박살 난 병아리 머리 왼쪽 조각
+        cctx.save();
+        cctx.translate(bx - 12 - splitOffset, by - 18 - splitOffset * 0.45);
+        cctx.rotate(-t * 3.0);
+        cctx.fillStyle = '#fde047';
+        cctx.beginPath();
+        cctx.arc(0, 0, 26, Math.PI * 0.5, Math.PI * 1.5);
+        cctx.fill();
+        cctx.fillStyle = '#0f172a';
+        cctx.beginPath();
+        cctx.arc(-9, -4, 3.5, 0, Math.PI * 2);
+        cctx.fill();
+        cctx.restore();
+
+        // 박살 난 병아리 머리 오른쪽 조각
+        cctx.save();
+        cctx.translate(bx + 12 + splitOffset, by - 18 - splitOffset * 0.45);
+        cctx.rotate(t * 3.0);
+        cctx.fillStyle = '#fde047';
+        cctx.beginPath();
+        cctx.arc(0, 0, 26, -Math.PI * 0.5, Math.PI * 0.5);
+        cctx.fill();
+        cctx.fillStyle = '#0f172a';
+        cctx.beginPath();
+        cctx.arc(9, -4, 3.5, 0, Math.PI * 2);
+        cctx.fill();
+        cctx.restore();
+
+        // 흩날리는 하얀 솜뭉치
+        cctx.fillStyle = '#ffffff';
+        for (let f = 0; f < 14; f++) {
+          const a = f * 0.45 + t * 2.5;
+          const dist = 16 + ((t * 95 + f * 15) % 105);
+          cctx.beginPath();
+          cctx.arc(bx + Math.cos(a) * dist, by - 16 + Math.sin(a) * dist, 4.5, 0, Math.PI * 2);
+          cctx.fill();
+        }
+
+        cctx.font = '900 18px sans-serif';
+        cctx.fillStyle = '#ffd60a';
+        cctx.textAlign = 'center';
+        cctx.fillText('이주은T: "인사하지마라ㅡㅡ 콰직!!"', W / 2, 28);
+
+      } else if (mode === 'BLESSING') {
+        const grad = cctx.createRadialGradient(W / 2, H * 0.45, 10, W / 2, H * 0.45, 200);
+        grad.addColorStop(0, '#ffffff');
+        grad.addColorStop(0.32, '#fef08a');
+        grad.addColorStop(0.68, '#f59e0b');
+        grad.addColorStop(1, '#1e1b4b');
+        cctx.fillStyle = grad;
+        cctx.fillRect(0, 0, W, H);
+
+        cctx.save();
+        cctx.translate(W / 2, H * 0.46);
+        cctx.rotate(t * 0.9);
+        cctx.fillStyle = 'rgba(255, 255, 255, 0.28)';
+        for (let i = 0; i < 12; i++) {
+          cctx.rotate(Math.PI / 6);
+          cctx.fillRect(-5, -180, 10, 360);
+        }
+        cctx.restore();
+
+        const cx = W / 2;
+        const cy = H * 0.48 + Math.sin(t * 4.5) * 6;
+        const flap = Math.sin(t * 7) * 9;
+
+        cctx.save();
+        cctx.fillStyle = 'rgba(255, 255, 255, 0.95)';
+        cctx.shadowColor = '#fde047';
+        cctx.shadowBlur = 14;
+        cctx.beginPath();
+        cctx.moveTo(cx - 18, cy + 4);
+        cctx.quadraticCurveTo(cx - 115, cy - 55 - flap, cx - 125, cy + 12);
+        cctx.quadraticCurveTo(cx - 72, cy + 28, cx - 18, cy + 22);
+        cctx.fill();
+        cctx.beginPath();
+        cctx.moveTo(cx + 18, cy + 4);
+        cctx.quadraticCurveTo(cx + 115, cy - 55 - flap, cx + 125, cy + 12);
+        cctx.quadraticCurveTo(cx + 72, cy + 28, cx + 18, cy + 22);
+        cctx.fill();
+        cctx.restore();
+
+        cctx.strokeStyle = '#fde047';
+        cctx.lineWidth = 4;
+        cctx.beginPath();
+        cctx.ellipse(cx, cy - 48, 24, 6, 0, 0, Math.PI * 2);
+        cctx.stroke();
+
+        cctx.fillStyle = '#ffffff';
+        cctx.beginPath();
+        cctx.moveTo(cx - 20, cy + 14);
+        cctx.lineTo(cx + 20, cy + 14);
+        cctx.lineTo(cx + 32, cy + 66);
+        cctx.lineTo(cx - 32, cy + 66);
+        cctx.closePath();
+        cctx.fill();
+
+        cctx.fillStyle = '#ffedd5';
+        cctx.beginPath();
+        cctx.arc(cx, cy - 10, 21, 0, Math.PI * 2);
+        cctx.fill();
+
+        cctx.fillStyle = '#451a03';
+        cctx.beginPath();
+        cctx.arc(cx, cy - 14, 21, Math.PI, Math.PI * 2);
+        cctx.fill();
+
+        cctx.fillStyle = '#1e1b4b';
+        cctx.beginPath();
+        cctx.arc(cx - 7, cy - 10, 2.5, 0, Math.PI * 2);
+        cctx.arc(cx + 7, cy - 10, 2.5, 0, Math.PI * 2);
+        cctx.fill();
+
+        cctx.strokeStyle = '#e11d48';
+        cctx.lineWidth = 2;
+        cctx.beginPath();
+        cctx.arc(cx, cy - 5, 5, 0.15 * Math.PI, 0.85 * Math.PI);
+        cctx.stroke();
+
+        cctx.font = '900 20px sans-serif';
+        cctx.fillStyle = '#78350f';
+        cctx.textAlign = 'center';
+        cctx.fillText('✨ 지연우의 축복 (HP 100% 회복!) ✨', W / 2, 28);
+
+      } else if (mode === 'FROG_HORROR') {
+        const bg = cctx.createLinearGradient(0, 0, W, H);
+        bg.addColorStop(0, '#042f2e');
+        bg.addColorStop(1, '#1e1b4b');
+        cctx.fillStyle = bg;
+        cctx.fillRect(0, 0, W, H);
+
+        cctx.strokeStyle = 'rgba(16, 185, 129, 0.25)';
+        cctx.lineWidth = 2;
+        for (let lx = 15; lx < W; lx += 24) {
+          cctx.beginPath();
+          cctx.moveTo(lx, 0);
+          cctx.lineTo(lx, H);
+          cctx.stroke();
+        }
+
+        const jitterX = Math.sin(t * 48) * 4;
+        const hx = W * 0.32 + jitterX;
+        const hy = H * 0.54;
+
+        cctx.fillStyle = '#3b200d';
+        for (let sp = -3; sp <= 3; sp++) {
+          cctx.beginPath();
+          cctx.moveTo(hx + sp * 10 - 8, hy - 22);
+          cctx.lineTo(hx + sp * 14, hy - 56 - Math.abs(sp) * 3);
+          cctx.lineTo(hx + sp * 10 + 8, hy - 22);
+          cctx.closePath();
+          cctx.fill();
+        }
+
+        const faceGrad = cctx.createLinearGradient(0, hy - 32, 0, hy + 32);
+        faceGrad.addColorStop(0, '#bfdbfe');
+        faceGrad.addColorStop(0.5, '#fed7aa');
+        faceGrad.addColorStop(1, '#ffedd5');
+        cctx.fillStyle = faceGrad;
+        cctx.beginPath();
+        cctx.arc(hx, hy, 32, 0, Math.PI * 2);
+        cctx.fill();
+        cctx.strokeStyle = '#1e293b';
+        cctx.lineWidth = 2.5;
+        cctx.stroke();
+
+        cctx.fillStyle = '#ffffff';
+        cctx.beginPath();
+        cctx.arc(hx - 11, hy - 6, 8, 0, Math.PI * 2);
+        cctx.arc(hx + 11, hy - 6, 8, 0, Math.PI * 2);
+        cctx.fill();
+        cctx.fillStyle = '#0f172a';
+        cctx.beginPath();
+        cctx.arc(hx - 10, hy - 6, 2.5, 0, Math.PI * 2);
+        cctx.arc(hx + 12, hy - 6, 2.5, 0, Math.PI * 2);
+        cctx.fill();
+
+        cctx.fillStyle = '#be123c';
+        cctx.beginPath();
+        cctx.ellipse(hx, hy + 14, 11, 13, 0, 0, Math.PI * 2);
+        cctx.fill();
+
+        cctx.font = '20px sans-serif';
+        cctx.fillText('💦', hx - 42, hy - 14);
+        cctx.fillText('😱', hx - 44, hy + 24);
+
+        const frogJumpY = H * 0.58 - Math.abs(Math.sin(t * 7)) * 36;
+        const fx = W * 0.72;
+        cctx.fillStyle = '#22c55e';
+        cctx.beginPath();
+        cctx.ellipse(fx, frogJumpY, 30, 22, 0, 0, Math.PI * 2);
+        cctx.fill();
+        cctx.strokeStyle = '#14532d';
+        cctx.lineWidth = 2.5;
+        cctx.stroke();
+        cctx.fillStyle = '#ffffff';
+        cctx.beginPath();
+        cctx.arc(fx - 12, frogJumpY - 20, 9, 0, Math.PI * 2);
+        cctx.arc(fx + 12, frogJumpY - 20, 9, 0, Math.PI * 2);
+        cctx.fill();
+        cctx.fillStyle = '#000000';
+        cctx.beginPath();
+        cctx.arc(fx - 12, frogJumpY - 20, 4, 0, Math.PI * 2);
+        cctx.arc(fx + 12, frogJumpY - 20, 4, 0, Math.PI * 2);
+        cctx.fill();
+
+        cctx.font = '900 19px sans-serif';
+        cctx.fillStyle = '#fde047';
+        cctx.textAlign = 'center';
+        cctx.fillText('🐸 "개굴~"  vs  "으악 극혐!!" 😱', W / 2, 30);
+
+      } else if (mode === 'FORGE') {
+        cctx.fillStyle = '#1c120c';
+        cctx.fillRect(0, 0, W, H);
+        cctx.save();
+        cctx.translate(W / 2, H / 2);
+        cctx.rotate(t * 2);
+        cctx.strokeStyle = '#f59e0b';
+        cctx.lineWidth = 2;
+        cctx.strokeRect(-45, -45, 90, 90);
+        cctx.restore();
+
+        cctx.fillStyle = '#475569';
+        cctx.fillRect(W / 2 - 40, H - 55, 80, 24);
+        const hammerAngle = Math.sin(t * 14) * 0.7;
+        cctx.save();
+        cctx.translate(W / 2 + 25, H / 2);
+        cctx.rotate(hammerAngle);
+        cctx.font = '44px sans-serif';
+        cctx.fillText('🔨', -30, -10);
+        cctx.restore();
+
+        cctx.font = '38px sans-serif';
+        cctx.textAlign = 'center';
+        cctx.fillText('⚔️', W / 2, H / 2 + 12);
+      } else if (mode === 'kilbangwon') {
+        cctx.fillStyle = '#1f0710';
+        cctx.fillRect(0, 0, W, H);
+        cctx.strokeStyle = '#ff2a5f';
+        cctx.lineWidth = 4;
+        cctx.beginPath();
+        cctx.moveTo(W * 0.2, 0);
+        cctx.lineTo(W * 0.45, H * 0.45);
+        cctx.lineTo(W * 0.35, H * 0.48);
+        cctx.lineTo(W * 0.65, H);
+        cctx.stroke();
+
+        const dropY = Math.min(H * 0.55, t * 420);
+        cctx.font = '58px sans-serif';
+        cctx.textAlign = 'center';
+        cctx.fillText('🔨', W / 2, dropY);
+        cctx.font = '26px sans-serif';
+        cctx.fillText('💥', W / 2, H * 0.72);
+      } else if (mode === 'yisunsin') {
+        cctx.fillStyle = '#041e3a';
+        cctx.fillRect(0, 0, W, H);
+        cctx.fillStyle = '#0284c7';
+        cctx.fillRect(0, H * 0.62, W, H * 0.38);
+
+        const shipX = Math.min(W * 0.52, -40 + t * 280);
+        cctx.font = '56px sans-serif';
+        cctx.textAlign = 'center';
+        cctx.fillText('🐢', shipX, H * 0.56);
+        cctx.font = '32px sans-serif';
+        cctx.fillText('🔥💣', shipX + 58, H * 0.52);
+      } else {
+        cctx.fillStyle = '#131b3a';
+        cctx.fillRect(0, 0, W, H);
+        cctx.font = '56px sans-serif';
+        cctx.textAlign = 'center';
+        cctx.fillText('⚔️🔥', W / 2, H / 2 + 12);
+      }
+
+      state.cutsceneRaf = requestAnimationFrame(drawCut);
+    }
+    state.cutsceneRaf = requestAnimationFrame(drawCut);
+  }
+
+  /* =========================================================
+     15. 게임 종료 & 순위표 / 업적
+  ========================================================= */
+  function endGame(isVictory) {
+    state.running = false;
+    bgm.stop();
+    clearInterval(state.quizTimerId);
+    clearInterval(state.mashTimerId);
+    clearInterval(state.quoteLockTimerId);
+    clearDisaster();
+    closeAllModals();
+
+    const records = JSON.parse(safeStore.get('hr100_ranks') || '[]');
+    records.push({
+      nickname: state.nickname,
+      floor: state.floor,
+      score: state.score,
+      victory: isVictory,
+      date: new Date().toLocaleDateString('ko-KR')
+    });
+    records.sort((a, b) => (b.floor - a.floor) || (b.score - a.score));
+    safeStore.set('hr100_ranks', JSON.stringify(records.slice(0, 30)));
+
+    $('resBadge').textContent = isVictory ? '👑 101 히든 보스 완전 정복!' : '💀 대폭주 중단 (GAME OVER)';
+    $('resTitle').textContent = isVictory ? '전설의 시공간 정복자!' : `STAGE ${state.floor}에서 쓰러졌습니다`;
+    $('resSummary').textContent = `도전자: ${state.nickname} | 도달: STAGE ${state.floor} | 최종 점수: ${state.score.toLocaleString()}점 | 최대 콤보: ${state.maxCombo}`;
+
+    const wl = $('wrongList');
+    if (state.wrongLogs.length === 0) {
+      wl.innerHTML = '<div style="color:#34d399; font-weight:800;">완벽합니다! 틀린 문제가 하나도 없습니다.</div>';
+    } else {
+      wl.innerHTML = state.wrongLogs.map((item) => `
+        <div style="margin-bottom:8px; padding:8px; background:#080c18; border:1px solid #1e294b; border-radius:9px;">
+          <div style="color:var(--gold); font-size:11px; font-weight:900;">[STAGE ${item.floor}] ${item.q}</div>
+          <div style="color:#fda4af; font-size:11px; margin-top:3px;">✖ 내 선택: ${item.userAns}</div>
+          <div style="color:#6ee7b7; font-size:11.5px; font-weight:800; margin-top:2px;">⭕ 정답: ${item.correctAns}</div>
+        </div>
+      `).join('');
+    }
+
+    switchScreen('screenResult');
+  }
+
+  function renderRankModal() {
+    SFX.click();
+    const records = JSON.parse(safeStore.get('hr100_ranks') || '[]');
+    const list = $('rankList');
+    if (records.length === 0) {
+      list.innerHTML = '<p style="text-align:center; color:var(--muted); font-size:13px; padding:20px 0;">아직 기록된 도전자가 없습니다.<br>첫 번째 기록의 주인공이 되어보세요!</p>';
+    } else {
+      list.innerHTML = records.map((r, idx) => `
+        <div class="rank-item">
+          <div>
+            <strong style="color:${idx === 0 ? 'var(--gold)' : '#fff'};">${idx + 1}위. ${r.nickname}</strong>
+            <span style="font-size:11px; color:var(--cyan); margin-left:6px;">STAGE ${r.floor} ${r.victory ? '👑' : ''}</span>
+          </div>
+          <div style="font-weight:900; color:var(--gold);">${r.score.toLocaleString()}점</div>
+        </div>
+      `).join('');
+    }
+    openModal('overlayRank');
+  }
+
+  function renderBadgesModal() {
+    SFX.click();
+    $('badgeGrid').innerHTML = BADGES_META.map(b => {
+      const ok = state.unlockedBadges.includes(b.id);
+      return `
+        <div class="badge-card ${ok ? 'unlocked' : ''}">
+          <div style="font-size:24px; margin-bottom:4px;">${b.icon}</div>
+          <div style="font-size:12px; font-weight:900; color:${ok ? 'var(--gold)' : '#94a3b8'};">${b.name}</div>
+          <div style="font-size:10px; color:var(--muted); margin-top:2px;">${b.desc}</div>
+        </div>
+      `;
+    }).join('');
+    openModal('overlayBadges');
+  }
+
+  /* =========================================================
+     16. iOS Safari 터치 & 버튼 이벤트 바인딩 (START 즉시 초기화 보장)
+  ========================================================= */
+  function startGame() {
+    unlockAudio();
+    const rawNick = ($('inputNickname').value || '').trim();
+    if (rawNick.length < 2) {
+      showToast('⚠️ 닉네임(반+번호+이름)을 2글자 이상 입력하세요!');
+      $('inputNickname').focus();
+      triggerDualVibration([100, 40, 100], false);
+      return;
+    }
+
+    safeStore.set('hr100_last_nick', rawNick);
+    state.nickname = rawNick;
+    state.floor = 1;
+    state.score = 0;
+    state.maxHp = 100;
+    state.playerHp = 100;
+    state.atk = 10;
+    state.weaponLv = 1;
+    state.gold = 60;
+    state.heroTickets = 0;
+    state.blessingUsed = false;
+    state.shield = false;
+    state.combo = 0;
+    state.maxCombo = 0;
+    state.wrongStreak = 0;
+    state.rampageGauge = 0;
+    state.rampageTimer = 0;
+    state.rouletteMod = 'NONE';
+    state.playerX = 0.5;
+    state.targetX = 0.5;
+    state.holdDir = 0;
+    bulletHitQueuedDefeat = false;
+
+    refillAllDecks();
+    initWarpLines();
+    state.deckCycleIdx = 0;
+    state.bonusDeck = [];
+    state.quoteDeck = [];
+    state.wrongLogs = [];
+
+    $('rampageBanner').classList.remove('show');
+    clearDisaster();
+    closeAllModals();
+    switchScreen('screenBattle');
+
+    // 화면 전환 직후 동기적으로 캔버스 크기 측정 및 1스테이지 보스/장애물/오브 즉시 세팅
+    resizeBattleCanvas();
+    setupFloor(1);
+    state.running = true;
+    state.paused = false;
+    lastFrameTime = performance.now();
+    bgm.start();
+    requestAnimationFrame(gameLoop);
+
+    // 레이아웃 안정화 후 한 번 더 캔버스 사이즈 보정
+    requestAnimationFrame(() => {
+      resizeBattleCanvas();
+    });
+  }
+
+  const savedNick = safeStore.get('hr100_last_nick');
+  if (savedNick) $('inputNickname').value = savedNick;
+
+  bindTap($('btnStart'), startGame);
+  bindTap($('btnRestart'), () => {
+    bgm.stop();
+    clearDisaster();
+    closeAllModals();
+    switchScreen('screenHome');
+  });
+
+  bindTap($('btnConfirmErrorNote'), () => {
+    SFX.click();
+    closeModal('overlayErrorNote', false);
+
+    if (state.playerHp <= 0) {
+      endGame(false);
+      return;
+    }
+
+    if (state.pendingDisasterAfterNote) {
+      state.pendingDisasterAfterNote = false;
+      triggerJabdoriDisaster();
+    }
+
+    state.paused = false;
+    lastFrameTime = performance.now();
+  });
+
+  bindTap($('btnQuoteContinue'), () => {
+    SFX.click();
+    closeModal('overlayQuoteCard', false);
+
+    const specialCut = state.pendingSpecialCutAfterQuote;
+    state.pendingSpecialCutAfterQuote = null;
+
+    const afterProceed = () => {
+      if (state.pendingEnemyDefeatedAfterQuote) {
+        state.pendingEnemyDefeatedAfterQuote = false;
+        handleEnemyDefeated();
+      } else {
+        state.paused = false;
+        lastFrameTime = performance.now();
+      }
+    };
+
+    if (specialCut === 'JUEUN_SMASH') {
+      const bonusDmg = 15;
+      state.enemyHp = Math.max(0, state.enemyHp - bonusDmg);
+      updateHUD();
+      if (state.enemyHp <= 0) state.pendingEnemyDefeatedAfterQuote = true;
+      playCutscene(
+        'JUEUN_SMASH',
+        '🐥💥 안마봉 박살내는 이주은T!',
+        `"인사하지마라ㅡㅡ" 안마봉 파편 폭격으로 적에게 추가 ${bonusDmg} 피해!`,
+        afterProceed
+      );
+    } else if (specialCut === 'FROG_HORROR') {
+      playCutscene(
+        'FROG_HORROR',
+        '🐸😱 개구리 극혐 경보 발동!',
+        '"으악!! 개구리 너무 징그러워!!" 기겁 파워로 HP +15 회복!',
+        () => {
+          state.playerHp = Math.min(state.maxHp, state.playerHp + 15);
+          updateHUD();
+          afterProceed();
+        }
+      );
+    } else {
+      afterProceed();
+    }
+  });
+
+  bindTap($('btnRankTop'), renderRankModal);
+  bindTap($('btnResultRank'), renderRankModal);
+  bindTap($('btnCloseRank'), () => closeModal('overlayRank'));
+
+  bindTap($('btnBadgeTop'), renderBadgesModal);
+  bindTap($('btnCloseBadges'), () => closeModal('overlayBadges'));
+
+  bindTap($('btnSoundToggle'), () => {
+    soundEnabled = !soundEnabled;
+    $('btnSoundToggle').textContent = soundEnabled ? '🔊' : '🔇';
+    if (soundEnabled) {
+      SFX.click();
+      if (state.running && !bgm.playing) bgm.start();
+    }
+  });
+
+  function bindHoldMove(btn, dir) {
+    const startH = (e) => {
+      if (e && e.cancelable) e.preventDefault();
+      unlockAudio();
+      state.holdDir = dir;
+      btn.classList.add('held');
+    };
+    const endH = () => {
+      if (state.holdDir === dir) state.holdDir = 0;
+      btn.classList.remove('held');
+    };
+    btn.addEventListener('touchstart', startH, { passive: false });
+    btn.addEventListener('touchend', endH);
+    btn.addEventListener('touchcancel', endH);
+    btn.addEventListener('mousedown', startH);
+    btn.addEventListener('mouseup', endH);
+    btn.addEventListener('mouseleave', endH);
+  }
+
+  bindHoldMove($('btnMoveLeft'), -1);
+  bindHoldMove($('btnMoveRight'), 1);
+
+  bindTap($('btnDash'), () => {
+    if (state.dashCooldown <= 0 && state.stunTimer <= 0) {
+      state.dashTimer = 0.38;
+      state.dashCooldown = 1.4;
+      SFX.dash();
+    }
+  });
+
+  let touchStartX = 0;
+  let touchStartTime = 0;
+
+  function updateTouchX(clientX) {
+    if (state.stunTimer > 0) return;
+    const rect = canvas.getBoundingClientRect();
+    if (rect.width <= 0) return;
+    const norm = (clientX - rect.left) / rect.width;
+    const rawTarget = Math.max(0.08, Math.min(0.92, norm));
+    if (state.disaster) {
+      state.targetX += (rawTarget - state.targetX) * 0.42;
+    } else {
+      state.targetX = rawTarget;
+    }
+  }
+
+  canvas.addEventListener('touchstart', (e) => {
+    if (e.cancelable) e.preventDefault();
+    unlockAudio();
+    if (e.touches.length > 0) {
+      touchStartX = e.touches[0].clientX;
+      touchStartTime = performance.now();
+      updateTouchX(touchStartX);
+    }
+  }, { passive: false });
+
+  canvas.addEventListener('touchmove', (e) => {
+    if (e.cancelable) e.preventDefault();
+    if (e.touches.length > 0) {
+      updateTouchX(e.touches[0].clientX);
+    }
+  }, { passive: false });
+
+  canvas.addEventListener('touchend', (e) => {
+    if (e.cancelable) e.preventDefault();
+    const dtTap = performance.now() - touchStartTime;
+    const endX = e.changedTouches && e.changedTouches[0] ? e.changedTouches[0].clientX : touchStartX;
+    if (dtTap < 220 && Math.abs(endX - touchStartX) < 14) {
+      if (state.dashCooldown <= 0 && state.stunTimer <= 0) {
+        state.dashTimer = 0.38;
+        state.dashCooldown = 1.4;
+        SFX.dash();
+      }
+    }
+  }, { passive: false });
+
+  let mouseDown = false;
+  canvas.addEventListener('mousedown', (e) => { mouseDown = true; updateTouchX(e.clientX); });
+  window.addEventListener('mousemove', (e) => { if (mouseDown && state.running && !state.paused) updateTouchX(e.clientX); });
+  window.addEventListener('mouseup', () => { mouseDown = false; });
+
+  window.addEventListener('keydown', (e) => {
+    if (!state.running || state.paused || state.stunTimer > 0) return;
+    if (e.key === 'ArrowLeft') state.holdDir = -1;
+    if (e.key === 'ArrowRight') state.holdDir = 1;
+    if (e.key === ' ' && state.dashCooldown <= 0) {
+      state.dashTimer = 0.38;
+      state.dashCooldown = 1.4;
+      SFX.dash();
+    }
+  });
+  window.addEventListener('keyup', (e) => {
+    if (e.key === 'ArrowLeft' && state.holdDir === -1) state.holdDir = 0;
+    if (e.key === 'ArrowRight' && state.holdDir === 1) state.holdDir = 0;
+  });
+
+  bindTap($('btnOpenForge'), openForge);
+  bindTap($('btnCloseForge'), () => closeModal('overlayForge'));
+
+  bindTap($('btnOpenShop'), () => openShop(false));
+  bindTap($('btnCloseShop'), () => closeModal('overlayShop'));
+
+  bindTap($('btnUseBlessing'), () => {
+    if (state.blessingUsed) return;
+    state.blessingUsed = true;
+    state.playerHp = state.maxHp;
+    state.atk += 2;
+    state.shield = true;
+    clearDisaster();
+    const beamDmg = state.atk * 3;
+    state.enemyHp = Math.max(0, state.enemyHp - beamDmg);
+    unlockBadge('blessing');
+    updateHUD();
+    playCutscene('BLESSING', '👼✨ 지연우의 축복 강림!', `HP 100% 완전 회복 + 공격력 +2 + 재난 정화 + 신성 빔 ${beamDmg} 피해!`);
+  });
+
+  bindTap($('btnUseHero'), () => {
+    if (state.heroTickets <= 0) {
+      showToast('⚠️ 히든 영웅 소환권이 없습니다. 상점에서 구매하세요!');
+      return;
+    }
+    state.heroTickets -= 1;
+    const hero = HEROES[Math.floor(Math.random() * HEROES.length)];
+    const dmg = Math.round(state.atk * hero.mult);
+    state.enemyHp = Math.max(0, state.enemyHp - dmg);
+    if (hero.heal > 0) state.playerHp = Math.min(state.maxHp, state.playerHp + hero.heal);
+    if (hero.id === 'yisunsin') state.shield = true;
+    if (hero.id === 'jicheongcheon') state.gold += 90;
+    if (hero.id === 'yugwansun') state.atk += 2;
+
+    unlockBadge('hero_call');
+    updateHUD();
+    playCutscene(hero.id, `🦸 ${hero.name} 소환!`, `${hero.desc} (적에게 ${dmg} 피해!)`);
+  });
+
+  bindTap($('btnCloseCutscene'), () => {
+    cancelAnimationFrame(state.cutsceneRaf);
+    closeModal('overlayCutscene', false);
+    if (typeof state.cutsceneAfterCallback === 'function') {
+      const cb = state.cutsceneAfterCallback;
+      state.cutsceneAfterCallback = null;
+      cb();
+      return;
+    }
+    if (state.enemyHp <= 0) {
+      handleEnemyDefeated();
+    } else {
+      state.paused = false;
+      lastFrameTime = performance.now();
+    }
+  });
+
+  const mashBtn = $('btnMashTap');
+  let lastMashT = 0;
+  const onMash = (e) => {
+    const now = Date.now();
+    if (now - lastMashT < 45) return;
+    lastMashT = now;
+    if (e && e.type === 'touchstart' && e.cancelable) e.preventDefault();
+    unlockAudio();
+    state.mashCount += 1;
+    const pct = Math.min(260, Math.round((1 + state.mashCount * 0.065) * 100));
+    $('mashCountText').textContent = `${state.mashCount}회 (${pct}%)`;
+    playTone(500 + state.mashCount * 25, 'triangle', 0.06, 0.12);
+  };
+  mashBtn.addEventListener('touchstart', onMash, { passive: false });
+  mashBtn.addEventListener('click', onMash);
+
+  bindTap($('btnRouletteConfirm'), () => {
+    closeModal('overlayRoulette', false);
+    setupFloor(state._pendingFloor || state.floor + 1);
+    if (state.floor % 10 !== 0) {
+      state.paused = false;
+      lastFrameTime = performance.now();
+    }
+  });
+
+  bindTap($('btnBonusSubjectiveSubmit'), () => {
+    const val = ($('bonusSubjectiveInput').value || '').trim();
+    if (!val || !currentBonusObj) return;
+    resolveBonusAnswer(currentBonusObj.check(val));
+  });
+
+  document.querySelectorAll('#overlayGamble [data-rps]').forEach(btn => {
+    bindTap(btn, () => {
+      const user = Number(btn.getAttribute('data-rps'));
+      const cpu = Math.floor(Math.random() * 3);
+      closeModal('overlayGamble', false);
+
+      if (user === cpu) {
+        showToast('🤝 무승부! 보유 골드를 지켰습니다.');
+      } else if ((user === 0 && cpu === 2) || (user === 1 && cpu === 0) || (user === 2 && cpu === 1)) {
+        state.gold *= 2;
+        unlockBadge('gamble_win');
+        SFX.orb();
+        showToast(`🎉 가위바위보 승리! 골드 2배 (${state.gold}G)!`);
+      } else {
+        state.gold = Math.floor(state.gold / 2);
+        SFX.wrong();
+        showToast(`😱 패배... 골드가 절반(${state.gold}G)으로 줄었습니다.`);
+      }
+      updateHUD();
+      proceedAfterClear();
+    });
+  });
+
+  bindTap($('btnSkipGamble'), () => {
+    closeModal('overlayGamble', false);
+    proceedAfterClear();
+  });
+
+  const qBox = $('quizModalBox');
+  const dMask = $('darkSealMask');
+  function moveDarkMask(cx, cy) {
+    if (dMask.style.display === 'none') return;
+    const r = qBox.getBoundingClientRect();
+    dMask.style.background = `radial-gradient(circle 85px at ${cx - r.left}px ${cy - r.top}px, transparent 0%, rgba(2, 4, 12, 0.96) 100%)`;
+  }
+  qBox.addEventListener('touchmove', (e) => {
+    if (e.touches[0]) moveDarkMask(e.touches[0].clientX, e.touches[0].clientY);
+  }, { passive: true });
+  qBox.addEventListener('mousemove', (e) => moveDarkMask(e.clientX, e.clientY));
+
+  window.addEventListener('resize', resizeBattleCanvas);
+})();
+</script>
+</body>
+</html>
